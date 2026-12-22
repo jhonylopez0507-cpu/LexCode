@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doble Código | Contratos, leyes y ebooks</title>
+  <meta name="description" content="Contratos listos para llenar, compendios de leyes mexicanas y ebooks de derecho y desarrollo web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.500 3 4.700v14.100c4-.2 7 .3 9 1.800 2-1.500 5-2 9-1.800V4.700c-4-.2-7 .3-9 1.800zM12 6.500v14"/></symbol>
+    <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20.500 4.200 12.700a5 5 0 0 1 7-7.100l.8.8.8-.8a5 5 0 0 1 7 7.100z"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><path d="M2.500 4h3l2.400 11.200h10.400L20.800 7H6.400"/><circle cx="9.400" cy="19.400" r="1.600"/><circle cx="16.800" cy="19.400" r="1.600"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+    <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 3.500v12M7 11l5 5 5-5M4 20.500h16"/></symbol>
+    <symbol id="i-pago" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 9.800h19M6.500 15h4"/></symbol>
+    <symbol id="i-ley" viewBox="0 0 24 24"><path d="M12 3v17M7 20.500h10M4 6.500h16M7 6.500 3.500 14h7zM17 6.500 13.500 14h7z"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M6 2.800h8.500L19 7.300v14H6zM14.300 2.800v4.700H19M9 12h7M9 15.500h7"/></symbol>
+    <symbol id="i-equis" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4.500l-4 15"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 2.500V6M14.500 2.500V6M9.500 18v3.500M14.500 18v3.500M2.500 9.500H6M2.500 14.500H6M18 9.500h3.500M18 14.500h3.500"/></symbol>
+    <symbol id="i-gira" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500L3.500 10M4 13a8 8 0 0 0 14.500 3.500l2-2.500M3.500 5v5h5M20.500 19v-5h-5"/></symbol>
+    <symbol id="i-firma" viewBox="0 0 24 24"><path d="M3 20h18M5 15.500 15.500 5l3.500 3.500L8.500 19l-4.200.7z"/></symbol>
+  </svg>
+
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="encabezado__barra textura-piel">
+      <div class="contenedor encabezado__fila">
+        <a class="logo" href="#inicio">
+          <span class="logo__simbolo" aria-hidden="true">{<span>§</span>}</span>
+          <span class="logo__nombre">Doble Código<span class="logo__lema">Derecho y desarrollo web</span></span>
+        </a>
+
+        <form class="buscador" id="buscador" role="search">
+          <label class="solo-lector" for="busqueda">Buscar en la tienda</label>
+          <input class="buscador__campo" id="busqueda" type="search" autocomplete="off" placeholder="Contratos, leyes o ebooks">
+          <button class="buscador__boton" type="submit" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
+        </form>
+
+        <nav class="accesos" aria-label="Tus cosas">
+          <a class="accesos__enlace" href="#biblioteca"><svg class="icono"><use href="#i-libro"/></svg><span class="accesos__texto">Biblioteca</span></a>
+          <a class="accesos__enlace" href="#favoritos"><svg class="icono"><use href="#i-corazon"/></svg><span class="accesos__texto">Favoritos</span><span class="accesos__contador" id="contador-favoritos" hidden></span></a>
+          <a class="accesos__enlace" href="#carrito"><svg class="icono"><use href="#i-carrito"/></svg><span class="accesos__texto">Carrito</span><span class="accesos__contador" id="contador-carrito" hidden></span></a>
+        </nav>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Secciones">
+      <div class="contenedor menu__lista">
+        <a class="menu__enlace" href="#inicio">Inicio</a>
+        <a class="menu__enlace" href="#tienda">Tienda</a>
+        <a class="menu__enlace" href="#categoria-ebooks">Ebooks</a>
+        <a class="menu__enlace" href="#categoria-contratos">Contratos</a>
+        <a class="menu__enlace" href="#categoria-compendios">Compendios</a>
+        <a class="menu__enlace" href="#suscripcion">Suscripción</a>
+        <a class="menu__enlace" href="#nosotros">Nosotros</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <noscript><p class="contenedor seccion">Activa JavaScript en tu navegador para usar la tienda.</p></noscript>
+
+    <!-- ========== INICIO ========== -->
+    <section class="vista" data-vista="inicio" hidden>
+      <div class="portada">
+        <div class="portada__foto" role="img" aria-label="Escritorio de madera con libros apilados, una taza de café y un contrato con una pluma"></div>
+        <div class="contenedor portada__contenido">
+          <div class="portada__texto">
+            <h1 class="portada__titulo">Papeles en regla,<br>páginas en línea.</h1>
+            <p class="portada__parrafo">Contratos listos para llenar, compendios de leyes mexicanas y ebooks de derecho y desarrollo web.</p>
+            <div class="botones">
+              <a class="boton" href="#tienda">Ver la tienda</a>
+              <a class="boton boton--borde boton--claro" href="#suscripcion">Suscripción</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ventajas">
+        <ul class="contenedor ventajas__lista">
+          <li class="ventajas__item"><svg class="icono"><use href="#i-baja"/></svg><p><strong>Descarga al momento</strong><br>Con tarjeta, en cuanto pagas</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-pago"/></svg><p><strong>Pagas como quieras</strong><br>Tarjeta, OXXO o SPEI</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-ley"/></svg><p><strong>Con base legal</strong><br>Ley y fecha en cada archivo</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-hoja"/></svg><p><strong>Word y PDF</strong><br>Para llenar y para leer</p></li>
+        </ul>
+      </div>
+
+      <div class="contenedor seccion seccion--sin-pie">
+        <div class="seccion__cabeza">
+          <h2 class="titulo-2">Compra por categoría</h2>
+          <a class="enlace-fuerte" href="#tienda">Ver toda la tienda</a>
+        </div>
+        <div class="categorias">
+          <a class="categoria textura-piel" href="#categoria-contratos"><svg class="icono categoria__icono"><use href="#i-firma"/></svg><span class="categoria__nombre">Contratos</span><span data-cuenta="contratos" data-unidad="archivos"></span></a>
+          <a class="categoria textura-piel" href="#categoria-compendios"><svg class="icono categoria__icono"><use href="#i-ley"/></svg><span class="categoria__nombre">Compendios de&nbsp;leyes</span><span data-cuenta="compendios" data-unidad="archivos"></span></a>
+          <a class="categoria textura-piel" href="#categoria-ebooks"><svg class="icono categoria__icono"><use href="#i-libro"/></svg><span class="categoria__nombre">Ebooks</span><span data-cuenta="ebooks" data-unidad="libros"></span></a>
+          <a class="categoria textura-piel" href="#categoria-desarrollo"><svg class="icono categoria__icono"><use href="#i-codigo"/></svg><span class="categoria__nombre">Desarrollo web</span><span data-cuenta="desarrollo" data-unidad="archivos"></span></a>
+          <a class="categoria textura-piel" href="#categoria-ia"><svg class="icono categoria__icono"><use href="#i-chip"/></svg><span class="categoria__nombre">Inteligencia artificial</span><span data-cuenta="ia" data-unidad="libros"></span></a>
+          <a class="categoria textura-piel" href="#suscripcion"><svg class="icono categoria__icono"><use href="#i-gira"/></svg><span class="categoria__nombre">Suscripción</span><span>$129 al mes</span></a>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-2 seccion__titulo">Para empezar</h2>
+        <div class="rejilla rejilla--cinco" id="inicio-destacados"></div>
+      </div>
+
+      <div class="contenedor seccion seccion--sin-cabeza">
+        <div class="seccion__intro">
+          <h2 class="titulo-2">Míralo por dentro antes de comprar</h2>
+          <p>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra. Tu archivo de Word trae marcados estos mismos campos.</p>
+        </div>
+        <div id="inicio-muestra"></div>
+      </div>
+
+      <div class="anuncio textura-piel">
+        <div class="contenedor anuncio__contenido">
+          <div class="anuncio__texto">
+            <h2 class="titulo-1">Cuando la ley cambia, tu contrato también</h2>
+            <p>Con la suscripción descargas todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
+            <p class="anuncio__precio">$129 <span>al mes</span></p>
+            <a class="boton boton--crema" href="#suscripcion">Ver la suscripción</a>
+          </div>
+          <div class="anuncio__portadas" aria-hidden="true">
+            <img src="images/portadas/renta.webp" alt="" width="600" height="800" loading="lazy">
+            <img src="images/portadas/digital.webp" alt="" width="600" height="800" loading="lazy">
+            <img src="images/portadas/web.webp" alt="" width="600" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-2 seccion__titulo">Antes de comprar</h2>
+        <div class="preguntas">
+          <details class="preguntas__item" open>
+            <summary>¿Cuándo recibo mi archivo?</summary>
+            <p>Con tarjeta, en cuanto se aprueba el pago. Con OXXO o SPEI, cuando el pago se confirma, que puede tardar hasta un día hábil. También te llega una copia por correo.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿El contrato sirve en mi estado?</summary>
+            <p>Cada contrato dice dónde aplica. Los que se basan en leyes federales sirven en todo México. Los civiles, como el de arrendamiento, cambian en cada estado.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Esto sustituye a un abogado?</summary>
+            <p>No. Son modelos para casos comunes. Si ya hay un conflicto o hay mucho dinero de por medio, consulta a un abogado antes de firmar.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Cómo cancelo la suscripción?</summary>
+            <p>Desde tu biblioteca, con un botón. No hay penalización y lo que ya descargaste se queda contigo.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Puedo pedir factura o reembolso?</summary>
+            <p>La factura la pides al pagar, con tus datos fiscales. [ESCRIBE AQUÍ CUÁNDO DEVUELVES EL DINERO]</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TIENDA Y CATEGORÍAS ========== -->
+    <section class="vista" data-vista="tienda categoria" hidden>
+      <div class="cabecera" id="cabecera-categoria">
+        <div class="cabecera__foto" aria-hidden="true"></div>
+        <div class="contenedor cabecera__contenido">
+          <nav class="migas" aria-label="Ruta">
+            <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
+            <a href="#tienda">Tienda</a><span aria-hidden="true">/</span>
+            <span id="miga-categoria"></span>
+          </nav>
+          <h1 class="titulo-1" id="titulo-categoria" tabindex="-1"></h1>
+          <p class="cabecera__parrafo" id="intro-categoria"></p>
+        </div>
+      </div>
+
+      <div class="contenedor catalogo">
+        <h1 class="titulo-1 catalogo__titulo" id="titulo-tienda" tabindex="-1">Toda la tienda</h1>
+
+        <aside class="filtros" aria-label="Categorías y filtros">
+          <button class="boton boton--borde filtros__abrir" type="button" data-accion="abrir-filtros" aria-expanded="false" aria-controls="panel-filtros">Categorías y filtros</button>
+          <div class="filtros__panel" id="panel-filtros">
+            <h2 class="titulo-3">Categorías</h2>
+            <ul class="filtros__categorias" id="lista-categorias"></ul>
+
+            <div class="filtros__grupo">
+              <label class="filtros__rango" for="filtro-precio"><span class="titulo-3">Precio</span><strong id="precio-maximo">Hasta $300</strong></label>
+              <input id="filtro-precio" type="range" min="90" max="300" step="10" value="300">
+            </div>
+
+            <fieldset class="filtros__grupo">
+              <legend class="titulo-3">Dónde aplica</legend>
+              <label class="casilla"><input type="checkbox" id="filtro-mexico"> Todo México</label>
+              <label class="casilla"><input type="checkbox" id="filtro-cdmx"> Ciudad de México</label>
+            </fieldset>
+
+            <fieldset class="filtros__grupo">
+              <legend class="titulo-3">Tipo de archivo</legend>
+              <label class="casilla"><input type="checkbox" id="filtro-word"> Word editable</label>
+              <label class="casilla"><input type="checkbox" id="filtro-hoy"> Disponible hoy</label>
+            </fieldset>
+
+            <button class="boton-texto" type="button" data-accion="quitar-filtros">Quitar filtros</button>
+          </div>
+        </aside>
+
+        <div class="catalogo__resultados">
+          <div class="catalogo__barra">
+            <p role="status" id="cuenta-resultados"></p>
+            <div class="catalogo__orden">
+              <label for="orden">Ordenar</label>
+              <select class="campo__control" id="orden">
+                <option value="recomendados">Recomendados</option>
+                <option value="menor">Menor precio</option>
+                <option value="mayor">Mayor precio</option>
+                <option value="az">De la A a la Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="rejilla" id="lista-productos"></div>
+          <div class="vacio" id="sin-resultados" hidden>
+            <h2 class="titulo-2">No encontramos nada con esos datos</h2>
+            <p>Prueba con otra palabra o quita los filtros. Si buscas un contrato que no está, escríbenos a [TU CORREO].</p>
+            <button class="boton" type="button" data-accion="quitar-filtros">Quitar filtros</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCTO ========== -->
+    <section class="vista" data-vista="producto" hidden>
+      <div class="contenedor producto">
+        <nav class="migas" aria-label="Ruta">
+          <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
+          <a href="#tienda" id="miga-producto-categoria"></a><span aria-hidden="true">/</span>
+          <span id="miga-producto"></span>
+        </nav>
+
+        <div class="producto__principal">
+          <div class="producto__portada"><img id="producto-imagen" alt="" width="600" height="800"></div>
+
+          <div class="producto__info">
+            <div>
+              <p class="producto__tipo" id="producto-tipo"></p>
+              <h1 class="titulo-1" id="producto-titulo" tabindex="-1"></h1>
+              <p class="producto__autor">por <a class="enlace-fuerte" href="#autor">Jonathan Lopez</a></p>
+            </div>
+            <p class="producto__precio" id="producto-precio"></p>
+            <p class="producto__descripcion" id="producto-descripcion"></p>
+            <div class="botones producto__acciones" id="producto-acciones"></div>
+            <button class="boton-texto boton-texto--icono" type="button" data-accion="favorito" id="producto-favorito">
+              <svg class="icono"><use href="#i-corazon"/></svg><span></span>
+            </button>
+            <p class="nota" id="producto-comprado" hidden>Ya tienes este archivo. <a href="#biblioteca">Ver mi biblioteca</a>.</p>
+            <p class="nota" id="producto-en-suscripcion">También viene en la <a class="enlace-fuerte" href="#suscripcion">suscripción de $129 al mes</a>.</p>
+          </div>
+
+          <aside class="detalles panel">
+            <h2 class="titulo-3">Detalles</h2>
+            <dl class="datos" id="producto-detalles"></dl>
+          </aside>
+        </div>
+      </div>
+
+      <div class="contenedor seccion seccion--sin-cabeza">
+        <h2 class="titulo-2 seccion__titulo">Míralo por dentro</h2>
+        <div id="producto-muestra"></div>
+      </div>
+
+      <div class="franja" id="producto-contrato">
+        <div class="contenedor franja__columnas">
+          <div>
+            <h2 class="titulo-2">Qué resuelve cada parte</h2>
+            <ul class="lista-lineas" id="producto-partes"></ul>
+          </div>
+          <div class="franja__columna">
+            <div id="producto-base">
+              <h2 class="titulo-2">En qué ley se basa</h2>
+              <p id="producto-ley"></p>
+              <ul class="lista-lineas" id="producto-articulos"></ul>
+            </div>
+            <div>
+              <h2 class="titulo-2">Qué descargas</h2>
+              <ul class="lista-lineas">
+                <li><strong>Word.</strong> El documento, con los campos por llenar marcados.</li>
+                <li><strong>PDF.</strong> El mismo texto, para leerlo o mandarlo a revisar.</li>
+                <li><strong>Guía.</strong> Qué poner en cada campo, con un ejemplo ya lleno.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-2 seccion__titulo">También te puede servir</h2>
+        <div class="rejilla rejilla--cinco" id="producto-relacionados"></div>
+      </div>
+    </section>
+
+    <!-- ========== CARRITO ========== -->
+    <section class="vista" data-vista="carrito" hidden>
+      <div class="contenedor pagina">
+        <div class="pagina__cabeza">
+          <h1 class="titulo-1" tabindex="-1">Tu carrito</h1>
+          <a class="boton boton--borde" href="#tienda">Seguir comprando</a>
+        </div>
+
+        <div class="vacio" id="carrito-vacio">
+          <h2 class="titulo-2">Todavía no agregas nada</h2>
+          <p>Aquí van a aparecer tus contratos, compendios y ebooks.</p>
+          <a class="boton" href="#tienda">Ver la tienda</a>
+        </div>
+
+        <div class="dos-columnas" id="carrito-lleno">
+          <div>
+            <ul class="renglones" id="carrito-lista"></ul>
+            <div class="sugerencia" id="carrito-sugerencia">
+              <p></p>
+              <a class="boton boton--borde" href="#suscripcion">Ver la suscripción</a>
+            </div>
+          </div>
+          <aside class="panel resumen">
+            <h2 class="titulo-2 titulo-2--chico">Resumen</h2>
+            <p class="resumen__renglon"><span id="carrito-cuenta"></span><span id="carrito-subtotal"></span></p>
+            <p class="resumen__total"><span>Total</span><span id="carrito-total"></span></p>
+            <a class="boton boton--ancho" href="#pago">Continuar al pago</a>
+            <p class="letra-chica">Precio final en pesos mexicanos. Aceptamos tarjeta, OXXO y SPEI.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGO ========== -->
+    <section class="vista" data-vista="pago" hidden>
+      <div class="contenedor pagina">
+        <h1 class="titulo-1 pagina__titulo" tabindex="-1">Pago</h1>
+        <p class="modo-prueba"><strong>Modo de prueba.</strong> No se cobra nada, no se envía ningún correo y no se piden datos de tarjeta.</p>
+
+        <div class="vacio" id="pago-vacio">
+          <h2 class="titulo-2">No hay nada por pagar</h2>
+          <p>Agrega algo a tu carrito para continuar.</p>
+          <a class="boton" href="#tienda">Ver la tienda</a>
+        </div>
+
+        <form class="dos-columnas" id="formulario-pago" novalidate>
+          <div class="pago__pasos">
+            <div>
+              <h2 class="titulo-2 titulo-2--chico">¿A dónde mandamos tus archivos?</h2>
+              <div class="campo campo--corto">
+                <label for="correo">Correo electrónico</label>
+                <input class="campo__control" id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" aria-describedby="error-correo">
+                <p class="campo__error" id="error-correo" hidden></p>
+              </div>
+              <p class="letra-chica">No pedimos domicilio: todo se entrega por internet.</p>
+            </div>
+
+            <fieldset class="metodos">
+              <legend class="titulo-2 titulo-2--chico">¿Cómo quieres pagar?</legend>
+              <label class="metodos__opcion"><input type="radio" name="metodo" value="tarjeta" checked><span><strong>Tarjeta de crédito o débito</strong><br>Descargas en cuanto se aprueba. Los datos de tu tarjeta se escriben en la página segura del servicio de pagos.</span></label>
+              <label class="metodos__opcion"><input type="radio" name="metodo" value="oxxo"><span><strong>Efectivo en OXXO</strong><br>Te damos una ficha. Se confirma en un día hábil, a más tardar.</span></label>
+              <label class="metodos__opcion"><input type="radio" name="metodo" value="spei"><span><strong>Transferencia SPEI</strong><br>Te damos una CLABE. En día hábil suele confirmarse en menos de una hora.</span></label>
+            </fieldset>
+
+            <div>
+              <label class="casilla casilla--fuerte"><input type="checkbox" id="factura" name="factura"> Necesito factura</label>
+              <div class="factura panel" id="datos-factura" hidden>
+                <div class="campo"><label for="rfc">RFC</label><input class="campo__control campo__control--maquina" id="rfc" name="rfc" type="text" maxlength="15" autocomplete="off" aria-describedby="error-rfc"><p class="campo__error" id="error-rfc" hidden></p></div>
+                <div class="campo"><label for="razon">Nombre o razón social</label><input class="campo__control" id="razon" name="razon" type="text" aria-describedby="error-razon"><p class="campo__error" id="error-razon" hidden></p></div>
+                <div class="campo"><label for="regimen">Régimen fiscal</label><input class="campo__control" id="regimen" name="regimen" type="text" aria-describedby="error-regimen"><p class="campo__error" id="error-regimen" hidden></p></div>
+                <div class="campo"><label for="cp">Código postal fiscal</label><input class="campo__control" id="cp" name="cp" type="text" inputmode="numeric" maxlength="5" aria-describedby="error-cp"><p class="campo__error" id="error-cp" hidden></p></div>
+                <div class="campo"><label for="cfdi">Uso del CFDI</label><input class="campo__control" id="cfdi" name="cfdi" type="text" aria-describedby="error-cfdi"><p class="campo__error" id="error-cfdi" hidden></p></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel resumen">
+            <h2 class="titulo-2 titulo-2--chico">Tu pedido</h2>
+            <ul class="pedido" id="pago-lista"></ul>
+            <p class="resumen__total resumen__total--fuerte"><span>Total</span><span id="pago-total"></span></p>
+            <button class="boton boton--ancho" type="submit" id="boton-pagar">Pagar</button>
+            <p class="letra-chica">Al pagar aceptas los <a href="#legal-terminos">términos</a> y el <a href="#legal-privacidad">aviso de privacidad</a>.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== CONFIRMACIÓN ========== -->
+    <section class="vista" data-vista="listo" hidden>
+      <div class="contenedor pagina">
+        <p class="modo-prueba"><strong>Modo de prueba.</strong> No se cobró nada y no se envió ningún correo.</p>
+
+        <div class="vacio" id="listo-vacio">
+          <h1 class="titulo-2" tabindex="-1">Todavía no hay compras</h1>
+          <a class="boton" href="#tienda">Ver la tienda</a>
+        </div>
+
+        <div class="dos-columnas" id="listo-contenido">
+          <div>
+            <div id="listo-descargas">
+              <h1 class="titulo-1" tabindex="-1">Listo, ya es tuyo.</h1>
+              <p class="entrada">Descarga tus archivos aquí. Te mandamos una copia a <strong data-correo></strong>.</p>
+              <ul class="renglones" id="listo-lista"></ul>
+            </div>
+
+            <div id="listo-oxxo">
+              <h1 class="titulo-1" tabindex="-1">Falta tu pago en OXXO</h1>
+              <p class="entrada">Enseña esta ficha en la caja y paga en efectivo. Cuando se confirme, te mandamos los archivos a <strong data-correo></strong>.</p>
+              <div class="ficha">
+                <div class="ficha__codigo">
+                  <svg viewBox="0 0 300 78" role="img" aria-label="Código de barras de ejemplo"><path id="barras"/></svg>
+                  <p>0000 0000 0000 0000</p>
+                </div>
+                <p class="ficha__total"><span>Paga</span><strong data-total></strong></p>
+                <button class="boton boton--ancho" type="button" data-accion="guardar-ficha">Guardar la ficha</button>
+              </div>
+              <button class="boton-texto" type="button" data-accion="confirmar-pago">Prueba: marcar el pago como recibido</button>
+            </div>
+
+            <div id="listo-spei">
+              <h1 class="titulo-1" tabindex="-1">Haz tu transferencia</h1>
+              <p class="entrada">Usa estos datos desde la app de tu banco. Cuando se confirme, te mandamos los archivos a <strong data-correo></strong>.</p>
+              <div class="ficha">
+                <p>CLABE</p>
+                <p class="ficha__clabe">000 000 00000000000 0</p>
+                <p class="ficha__total"><span>Transfiere</span><strong data-total></strong></p>
+              </div>
+              <button class="boton-texto" type="button" data-accion="confirmar-pago">Prueba: marcar el pago como recibido</button>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <h2 class="titulo-2 titulo-2--chico">Para firmar un contrato</h2>
+            <ol class="pasos">
+              <li>Llena los campos marcados y léanlo juntos.</li>
+              <li>Impriman dos juegos, uno para cada quien.</li>
+              <li>Firmen cada hoja al margen y la última al calce, con tinta azul.</li>
+            </ol>
+            <a class="boton boton--borde boton--ancho" href="#biblioteca">Ir a mi biblioteca</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAVORITOS ========== -->
+    <section class="vista" data-vista="favoritos" hidden>
+      <div class="contenedor pagina">
+        <h1 class="titulo-1 pagina__titulo" tabindex="-1">Mis favoritos</h1>
+        <div class="vacio" id="favoritos-vacio">
+          <h2 class="titulo-2">Aún no guardas nada</h2>
+          <p>Toca el corazón de cualquier archivo y lo encuentras aquí.</p>
+          <a class="boton" href="#tienda">Ver la tienda</a>
+        </div>
+        <ul class="renglones" id="favoritos-lista"></ul>
+      </div>
+    </section>
+
+    <!-- ========== AUTOR ========== -->
+    <section class="vista" data-vista="autor" hidden>
+      <div class="contenedor pagina">
+        <nav class="migas" aria-label="Ruta">
+          <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
+          <a href="#nosotros">Nosotros</a><span aria-hidden="true">/</span>
+          <span>Jonathan Lopez</span>
+        </nav>
+        <div class="autor">
+          <!-- Cuando tengas tu foto, cambia este div por <img class="autor__foto" src="images/foto.jpg" alt="Jonathan Lopez"> -->
+          <div class="autor__foto">Tu foto</div>
+          <div class="autor__texto">
+            <h1 class="titulo-1" tabindex="-1">Jonathan Lopez</h1>
+            <p class="autor__cargo">Licenciado en Derecho y desarrollador web</p>
+            <p>Escribo los contratos, los reviso contra la ley vigente y hago las páginas donde los encuentras. Cada archivo dice en qué ley se basa y cuándo lo revisé por última vez.</p>
+            <p>Cédula profesional: [TU CÉDULA]</p>
+          </div>
+        </div>
+        <h2 class="titulo-2 seccion__titulo">Libros de Jonathan Lopez</h2>
+        <div class="rejilla rejilla--cuatro" id="autor-libros"></div>
+      </div>
+    </section>
+
+    <!-- ========== NOSOTROS ========== -->
+    <section class="vista" data-vista="nosotros" hidden>
+      <div class="contenedor seccion nosotros">
+        <div class="nosotros__foto" role="img" aria-label="Librero de madera con los compendios y ebooks de la tienda, y una taza de café"></div>
+        <div>
+          <h1 class="titulo-1" tabindex="-1">Un abogado que también programa</h1>
+          <p class="entrada">En español, la palabra código sirve para dos cosas: el que se cita en un juzgado y el que se escribe en una computadora. Esta librería junta los dos.</p>
+          <p class="entrada">Aquí encuentras contratos que se entienden, leyes que se pueden consultar y libros para aprender a hacer páginas y cobrarlas bien.</p>
+          <a class="boton boton--borde" href="#autor">Conoce al autor</a>
+        </div>
+      </div>
+
+      <div class="contenedor principios">
+        <div><svg class="icono"><use href="#i-hoja"/></svg><h2 class="titulo-3">Se entiende</h2><p>Frases cortas y campos marcados. Si una cláusula necesita explicación, la guía la explica.</p></div>
+        <div><svg class="icono"><use href="#i-ley"/></svg><h2 class="titulo-3">Se puede comprobar</h2><p>Cada archivo dice en qué artículo se apoya, para que lo revises tú o tu abogado.</p></div>
+        <div><svg class="icono"><use href="#i-gira"/></svg><h2 class="titulo-3">Se actualiza</h2><p>Cuando cambia la ley, cambia el archivo, y te decimos qué línea es distinta.</p></div>
+      </div>
+
+      <div class="textura-piel cifras">
+        <ul class="contenedor cifras__lista">
+          <li><strong>6</strong>contratos y avisos</li>
+          <li><strong>9</strong>leyes y códigos en 3 compendios</li>
+          <li><strong>60</strong>lecciones en el curso de Claude</li>
+          <li><strong>66</strong>prompts listos para copiar</li>
+        </ul>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-2">Escríbenos</h2>
+        <p class="entrada">Correo: [TU CORREO]<br>Teléfono: [TU TELÉFONO]<br>Domicilio: [TU DOMICILIO]</p>
+      </div>
+    </section>
+
+    <!-- ========== SUSCRIPCIÓN ========== -->
+    <section class="vista" data-vista="suscripcion" hidden>
+      <div class="contenedor seccion suscripcion">
+        <div class="suscripcion__texto">
+          <h1 class="titulo-1" tabindex="-1">Todos los contratos y compendios, siempre al día</h1>
+          <p class="entrada">Si hay una reforma, recibes la versión nueva con el cambio marcado, línea por línea. Los ebooks se compran aparte.</p>
+          <p class="modo-prueba"><strong>Modo de prueba.</strong> No se hace ningún cobro.</p>
+
+          <div class="panel plan">
+            <p class="plan__precio">$129 <span>al mes</span></p>
+            <p>Se cobra a tu tarjeta cada mes, el mismo día en que te suscribiste. Te avisamos cinco días antes de cada cobro y cancelas desde tu biblioteca, sin penalización.</p>
+            <div id="plan-alta">
+              <label class="casilla casilla--fuerte"><input type="checkbox" id="acepto"> Acepto que se cobren $129 a mi tarjeta cada mes hasta que yo cancele.</label>
+              <button class="boton boton--ancho" type="button" id="boton-suscribir" data-accion="suscribir" disabled>Marca la casilla para continuar</button>
+            </div>
+            <div id="plan-activo">
+              <p><strong>Tu suscripción está activa.</strong></p>
+              <a class="boton boton--ancho" href="#biblioteca">Ir a mi biblioteca</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="cambio" aria-label="Ejemplo de actualización">
+          <div class="cambio__cabeza">
+            <p class="titulo-3">Arrendamiento de casa habitación</p>
+            <p>Ejemplo de actualización</p>
+          </div>
+          <div class="cambio__texto">
+            <p><strong>TERCERA. Aumento de la renta.</strong></p>
+            <p class="cambio__antes"><b>− </b><s>La renta podrá aumentar cada año hasta un 10%.</s></p>
+            <p class="cambio__ahora"><b>+ </b>La renta podrá aumentar una vez al año, sin rebasar la inflación que reportó el Banco de México el año anterior.</p>
+          </div>
+          <p class="cambio__motivo"><strong>Por qué cambió:</strong> reforma al artículo 2448-D del Código Civil de la Ciudad de México, vigente desde el 29 de agosto de 2024.</p>
+        </article>
+      </div>
+
+      <div class="contenedor seccion seccion--sin-cabeza">
+        <h2 class="titulo-2 seccion__titulo">¿Compra única o suscripción?</h2>
+        <table class="comparativa">
+          <thead><tr><td></td><th scope="col">Compra única</th><th scope="col">Suscripción</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Te llevas</th><td>El archivo que elijas</td><td>Todos los contratos y compendios</td></tr>
+            <tr><th scope="row">Si cambia la ley</th><td>Conservas la versión que compraste</td><td>Descargas la versión nueva</td></tr>
+            <tr><th scope="row">Cómo pagas</th><td>Una vez, con tarjeta, OXXO o SPEI</td><td>Cada mes, con tarjeta</td></tr>
+            <tr><th scope="row">Te conviene</th><td>Para un solo trámite</td><td>Si haces contratos seguido o litigas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== BIBLIOTECA ========== -->
+    <section class="vista" data-vista="biblioteca" hidden>
+      <div class="contenedor pagina">
+        <h1 class="titulo-1 pagina__titulo" tabindex="-1">Mi biblioteca</h1>
+        <p class="modo-prueba"><strong>Modo de prueba.</strong> Las descargas son archivos de muestra.</p>
+
+        <div class="vacio" id="biblioteca-vacia">
+          <h2 class="titulo-2">Aquí van a vivir tus archivos</h2>
+          <p>Cuando compres algo o te suscribas, lo descargas desde aquí las veces que quieras.</p>
+          <a class="boton" href="#tienda">Ver la tienda</a>
+        </div>
+
+        <div class="novedad" id="biblioteca-novedad">
+          <div>
+            <p class="novedad__aviso">Cambió la ley y tu contrato también</p>
+            <h2 class="titulo-3">Arrendamiento de casa habitación</h2>
+            <p>Nueva versión con el tope de aumento de la renta.</p>
+          </div>
+          <button class="boton" type="button" data-accion="descargar" data-id="renta"><svg class="icono"><use href="#i-baja"/></svg>Descargar versión 2</button>
+        </div>
+
+        <div class="dos-columnas">
+          <div class="biblioteca__listas">
+            <div id="biblioteca-compras">
+              <h2 class="titulo-2 titulo-2--chico">Tus compras</h2>
+              <ul class="renglones" id="compras-lista"></ul>
+            </div>
+            <div data-solo-suscripcion>
+              <h2 class="titulo-2 titulo-2--chico">Contratos de tu suscripción</h2>
+              <ul class="renglones" id="sus-contratos"></ul>
+            </div>
+            <div data-solo-suscripcion>
+              <h2 class="titulo-2 titulo-2--chico">Compendios de tu suscripción</h2>
+              <ul class="renglones" id="sus-compendios"></ul>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <h2 class="titulo-2 titulo-2--chico">Tu suscripción</h2>
+            <div data-solo-suscripcion>
+              <dl class="datos">
+                <div class="datos__renglon"><dt>Precio</dt><dd>$129 al mes</dd></div>
+                <div class="datos__renglon"><dt>Tarjeta</dt><dd>Termina en 4242 (de prueba)</dd></div>
+                <div class="datos__renglon"><dt>Te avisamos</dt><dd id="fecha-aviso"></dd></div>
+                <div class="datos__renglon"><dt>Se cobra</dt><dd id="fecha-cobro"></dd></div>
+              </dl>
+              <p>Puedes cancelar hoy mismo, sin penalización. Lo que ya descargaste se queda contigo.</p>
+              <button class="boton boton--borde boton--ancho" type="button" data-accion="cancelar-suscripcion">Cancelar suscripción</button>
+            </div>
+            <div id="sin-suscripcion">
+              <p>No tienes una suscripción activa. Con ella descargas todos los contratos y compendios.</p>
+              <a class="boton boton--ancho" href="#suscripcion">Ver la suscripción</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AVISOS LEGALES ========== -->
+    <section class="vista" data-vista="legal" hidden>
+      <div class="contenedor pagina legal">
+        <h1 class="titulo-1 pagina__titulo" tabindex="-1">Avisos legales</h1>
+        <p class="modo-prueba"><strong>Pendiente.</strong> Redacta estos tres textos antes de vender.</p>
+        <article id="legal-privacidad">
+          <h2 class="titulo-2 titulo-2--chico">Aviso de privacidad</h2>
+          <p>[RESPONSABLE Y DOMICILIO] [DATOS QUE SE RECABAN] [FINALIDADES] [DERECHOS ARCO] [CÓMO SE AVISAN LOS CAMBIOS]</p>
+        </article>
+        <article id="legal-terminos">
+          <h2 class="titulo-2 titulo-2--chico">Términos y condiciones</h2>
+          <p>[QUÉ SE VENDE] [LICENCIA DE USO DE LOS ARCHIVOS] [COBRO Y CANCELACIÓN DE LA SUSCRIPCIÓN] [LÍMITES DE RESPONSABILIDAD]</p>
+        </article>
+        <article id="legal-reembolsos">
+          <h2 class="titulo-2 titulo-2--chico">Facturas y reembolsos</h2>
+          <p>[PLAZO PARA PEDIR FACTURA] [CUÁNDO SE DEVUELVE EL DINERO Y CÓMO SE PIDE]</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie textura-piel">
+    <div class="contenedor pie__columnas">
+      <div>
+        <p class="pie__frase">Leída que fue esta página, la firma su autor en la Ciudad de México.</p>
+        <p class="pie__firma">Doble Código</p>
+      </div>
+      <nav class="pie__enlaces" aria-label="Tienda">
+        <p class="pie__titulo">Tienda</p>
+        <a href="#categoria-contratos">Contratos</a>
+        <a href="#categoria-compendios">Compendios de leyes</a>
+        <a href="#categoria-ebooks">Ebooks</a>
+        <a href="#suscripcion">Suscripción</a>
+      </nav>
+      <nav class="pie__enlaces" aria-label="Avisos legales">
+        <p class="pie__titulo">Legal</p>
+        <a href="#legal-privacidad">Aviso de privacidad</a>
+        <a href="#legal-terminos">Términos y condiciones</a>
+        <a href="#legal-reembolsos">Facturas y reembolsos</a>
+      </nav>
+      <div>
+        <p class="pie__titulo">Contacto</p>
+        <p>[TU CORREO]<br>[TU TELÉFONO]<br>[TU DOMICILIO]</p>
+      </div>
+    </div>
+    <p class="contenedor pie__nota">Los contratos son modelos informativos y no sustituyen la asesoría de un abogado. Precios en pesos mexicanos. Claude es una marca de Anthropic; los ebooks sobre Claude son independientes y no oficiales.</p>
+  </footer>
+
+  <div class="notificacion" id="notificacion" role="status" aria-live="polite"></div>
+
+  <!-- ========== PLANTILLAS: el JavaScript las copia y las rellena ========== -->
+  <template id="plantilla-tarjeta">
+    <article class="tarjeta panel">
+      <a class="tarjeta__portada" tabindex="-1" aria-hidden="true"><img alt="" width="600" height="800" loading="lazy"></a>
+      <div class="tarjeta__cuerpo">
+        <p class="tarjeta__tipo"></p>
+        <h3 class="tarjeta__titulo"><a></a></h3>
+        <div class="tarjeta__pie">
+          <p class="tarjeta__precio"></p>
+          <button class="boton-icono tarjeta__favorito" type="button" data-accion="favorito"><svg class="icono"><use href="#i-corazon"/></svg></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="plantilla-renglon">
+    <li class="renglon">
+      <img class="renglon__portada" alt="" width="600" height="800">
+      <div class="renglon__texto">
+        <a class="renglon__titulo"></a>
+        <p class="renglon__detalle"></p>
+      </div>
+      <p class="renglon__precio"></p>
+      <div class="renglon__acciones"></div>
+    </li>
+  </template>
+
+  <template id="plantilla-renta">
+    <div class="mesa">
+      <article class="hoja" aria-label="Muestra del contrato de arrendamiento">
+        <h3 class="hoja__titulo">Contrato de arrendamiento</h3>
+        <p class="hoja__folio"><span>Casa habitación, CDMX</span><strong>Nº 0248</strong></p>
+        <div class="hoja__partes">
+          <p>Arrendador<br><b>Rosa Méndez</b></p>
+          <p>Arrendatario<br><b>Luis Rangel</b></p>
+          <label class="hoja__renta">Renta mensual (cámbiala)<span><span aria-hidden="true">$</span><input class="hoja__monto" type="text" inputmode="numeric" autocomplete="off" value="12,500"></span></label>
+        </div>
+        <p class="hoja__clausula"><strong>SEGUNDA. Renta.</strong> El arrendatario pagará al arrendador <mark class="hoja__cifra"></mark> (<mark class="hoja__letra"></mark>) el día 5 de cada mes. La renta podrá aumentar una vez al año, sin rebasar la inflación que reporte el Banco de México.</p>
+        <div class="hoja__firmas"><p>El arrendador</p><p>El arrendatario</p></div>
+      </article>
+    </div>
+  </template>
+
+  <template id="plantilla-muestra-web">
+    <fieldset class="selector">
+      <legend>¿Quién se queda con el código?</legend>
+      <div class="selector__opciones">
+        <label><input type="radio" name="codigo" value="cliente" checked><span>El cliente</span></label>
+        <label><input type="radio" name="codigo" value="programador"><span>Quien lo programó</span></label>
+      </div>
+    </fieldset>
+    <div class="mesa">
+      <article class="hoja" aria-label="Muestra del contrato de página web">
+        <h3 class="hoja__titulo">Contrato de desarrollo de página web</h3>
+        <p><strong>SEGUNDA. Precio.</strong> El cliente pagará <mark>$18,000.00</mark> (<mark>dieciocho mil pesos 00/100 M.N.</mark>): <mark>50%</mark> al firmar y el resto contra entrega.</p>
+        <p><strong>TERCERA. Cambios.</strong> El precio incluye <mark>2</mark> rondas de cambios. Los siguientes se cotizan aparte y por escrito.</p>
+        <p data-codigo="cliente"><strong>QUINTA. Derechos de autor.</strong> Con el pago total, el desarrollador cede al cliente los derechos patrimoniales sobre el código de la página, <mark>sin límite de tiempo</mark>. El desarrollador conserva el derecho a que se le reconozca como autor.</p>
+        <p data-codigo="programador" hidden><strong>QUINTA. Derechos de autor.</strong> El código es del desarrollador. Con el pago total, otorga al cliente una licencia de uso no exclusiva por <mark>5 años</mark>, renovable, para operar la página en su negocio.</p>
+      </article>
+    </div>
+    <p class="hoja__nota">Tu archivo trae las dos versiones de la cláusula QUINTA. Lo marcado en amarillo es lo que tú llenas.</p>
+  </template>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
