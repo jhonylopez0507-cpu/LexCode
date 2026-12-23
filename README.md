@@ -1,8 +1,8 @@
-# Doble Código · Librería de contratos, leyes y ebooks
+# Del Clic a la Firma · Librería de contratos, leyes y ebooks
 
 ## Descripción del proyecto
 
-Doble Código es una librería en línea de derecho y desarrollo web. Ofrece contratos listos para llenar, compendios de leyes mexicanas, ebooks y una suscripción mensual.
+Del Clic a la Firma es una librería en línea de derecho y desarrollo web. Ofrece contratos listos para llenar, compendios de leyes mexicanas, ebooks y una suscripción mensual.
 
 Es una **versión de demostración**: se puede recorrer como cliente, pero no cobra, no envía correos y las descargas son archivos de muestra.
 

@@ -1,5 +1,5 @@
 /* =========================================================
-   Doble Código · hoja de estilos
+   Del Clic a la Firma · hoja de estilos
    1. Variables y base
    2. Elementos que se repiten (botones, títulos, paneles)
    3. Encabezado y pie
@@ -676,15 +676,9 @@ aside.panel {
 }
 
 .logo__simbolo {
-  font: 700 clamp(24px, 7.6vw, 30px) / 1 var(--maquina);
-  letter-spacing: -0.1em;
-  color: var(--oro);
-  white-space: nowrap;
-}
-
-.logo__simbolo span {
-  font: 700 0.72em / 1 var(--serif);
-  letter-spacing: 0;
+  flex: none;
+  width: clamp(36px, 10vw, 46px);
+  height: clamp(36px, 10vw, 46px);
 }
 
 .logo__nombre {
@@ -1089,7 +1083,9 @@ aside.panel {
   margin-inline: auto;
   padding: clamp(22px, 3.4vw, 46px);
   background: var(--hoja);
-  box-shadow: 0 2px 3px rgba(30, 12, 4, 0.35), 0 24px 40px -10px rgba(30, 12, 4, 0.6);
+  box-shadow:
+    0 2px 3px rgba(30, 12, 4, 0.35),
+    0 24px 40px -10px rgba(30, 12, 4, 0.6);
   font-size: 18px;
   line-height: 1.62;
 }
@@ -2154,4 +2150,15 @@ aside.panel {
   .tarjeta:hover .tarjeta__portada img {
     transform: none;
   }
+}
+
+/* Encabezado en azul marino, como el logo */
+.encabezado,
+.encabezado.textura-piel,
+.encabezado .textura-piel {
+  background: #14213d;
+}
+
+.encabezado .menu {
+  background: #0d172c;
 }

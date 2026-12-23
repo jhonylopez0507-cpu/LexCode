@@ -14,7 +14,7 @@
 'use strict';
 
 /* ---------- 1. Estado ---------- */
-const CLAVE = 'doblecodigo.v1';
+const CLAVE = 'delclicalafirma.v1';
 const porId = new Map(PRODUCTOS.map((producto) => [producto.id, producto]));
 
 const estado = cargarEstado();
@@ -569,7 +569,7 @@ function pintar({ cambio = false } = {}) {
   const nombre = ruta.vista === 'producto' ? porId.get(ruta.dato).titulo
     : ruta.vista === 'categoria' ? CATEGORIAS[ruta.dato].titulo
       : TITULOS[ruta.vista];
-  document.title = `${nombre} | Doble Código`;
+  document.title = `${nombre} | Del Clic a la Firma`;
 
   if (cambio) {
     window.scrollTo(0, 0);
@@ -645,7 +645,7 @@ const ACCIONES = {
     avisar('Pago de prueba confirmado.');
   },
   'guardar-ficha': () => descargarMuestra('ficha-de-prueba.txt', `FICHA DE PRUEBA. No sirve para pagar.\nImporte: ${formatoPeso(estado.pago.total)}.00`),
-  descargar: (id) => descargarMuestra(`muestra-${id}.txt`, `ARCHIVO DE MUESTRA\n${porId.get(id).titulo}\nDoble Código`),
+  descargar: (id) => descargarMuestra(`muestra-${id}.txt`, `ARCHIVO DE MUESTRA\n${porId.get(id).titulo}\nDel Clic a la Firma`),
   suscribir: () => {
     estado.suscripcion = { desde: new Date().toISOString() };
     $('#acepto').checked = false;
