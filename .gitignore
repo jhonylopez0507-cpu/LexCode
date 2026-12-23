@@ -1,0 +1,12 @@
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
+*.log
+*.zip
+
+# Archivos que se venden: nunca en un repositorio público
+*.pdf
+*.docx

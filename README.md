@@ -24,6 +24,14 @@ Es una **versión de demostración**: se puede recorrer como cliente, pero no co
 └── images/             Fotos y portadas
 ```
 
+**Capturas**
+
+![Inicio en computadora](screenshots/inicio.png)
+
+![Tienda](screenshots/tienda.png)
+
+![Inicio en celular](screenshots/celular.png)
+
 ## Características técnicas
 
 - HTML semántico, con etiquetas `<template>` para las piezas que se repiten.
@@ -46,7 +54,7 @@ Primero se diseñaron las pantallas y después se programaron a mano en HTML, CS
 
 **Cambiar productos:** edita `js/datos.js`. La portada va en `images/portadas/` con el mismo nombre que el `id`, en formato `.webp`.
 
-**Completar tus datos:** busca los textos entre corchetes, como `[TU CORREO]`, en `index.html` y `js/app.js`.
+**Completar tus datos:** busca los textos entre corchetes, como `[RESPONSABLE Y DOMICILIO]`, en `index.html` y `js/app.js`.
 
 **Publicar:** GitHub Pages sirve para mostrar el proyecto en tu portafolio, pero sus reglas no permiten usarlo para un negocio en línea o comercio electrónico. Para la tienda real usa un hospedaje que permita uso comercial, como Netlify.
 
