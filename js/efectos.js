@@ -91,8 +91,8 @@
   const TOMOS = {
     claude: { alto: 21, grueso: 2.1, color: '#1c1512' },
     abogados: { alto: 21, grueso: 2.5, color: '#1a2c52' },
-    primera: { alto: 21.6, grueso: 2.5, color: '#bb7f1c' },
-    freelance: { alto: 20.5, grueso: 2, color: '#1c564f' },
+    primera: { alto: 21.6, grueso: 2.5, color: '#f6be2c' },
+    freelance: { alto: 20.5, grueso: 2, color: '#0e3b33' },
     digital: { alto: 22.8, grueso: 4, color: '#651c22' },
     trabajo: { alto: 23.4, grueso: 3.7, color: '#1f3f30' },
     civil: { alto: 24, grueso: 4.4, color: '#1c2540' },

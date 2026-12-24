@@ -4,7 +4,7 @@
 
 Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y prepara contratos listos para llenar, compendios de leyes y una suscripción.
 
-Los dos primeros ebooks, "Imagínalo. Dilo. Y se hace." y "Pídelo. Compruébalo. Fírmalo.", ya están a la venta. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
+Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Compruébalo. Fírmalo.", "Tu primera página web" y "Lo legal del freelance web". El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
 
 ## Qué encontrarás aquí
 
