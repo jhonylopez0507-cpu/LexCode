@@ -8,8 +8,9 @@
   <meta name="description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, en español y para México. Próximamente, contratos y compendios de leyes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/efectos.css">
 </head>
 <body>
   <!-- Iconos: se dibujan una vez aquí y se reutilizan con <use href="#nombre"> -->
@@ -27,6 +28,10 @@
     <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4.500l-4 15"/></symbol>
     <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.500 2.500V6M14.500 2.500V6M9.500 18v3.500M14.500 18v3.500M2.500 9.500H6M2.500 14.500H6M18 9.500h3.500M18 14.500h3.500"/></symbol>
     <symbol id="i-gira" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500L3.500 10M4 13a8 8 0 0 0 14.500 3.500l2-2.500M3.500 5v5h5M20.500 19v-5h-5"/></symbol>
+    <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500"/></symbol>
+    <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></symbol>
+    <symbol id="i-sigue" viewBox="0 0 24 24"><path d="M8 4.800v14.400L19.500 12z"/></symbol>
     <symbol id="i-firma" viewBox="0 0 24 24"><path d="M3 20h18M5 15.500 15.500 5l3.500 3.500L8.500 19l-4.200.7z"/></symbol>
   </svg>
 
@@ -72,13 +77,36 @@
 
     <!-- ========== INICIO ========== -->
     <section class="vista" data-vista="inicio" hidden>
-      <div class="portada">
+      <div class="portada" id="portada">
+        <!-- Foto fija: se ve mientras carga el librero, o si se quita js/efectos.js -->
         <div class="portada__foto" role="img" aria-label="Escritorio de madera con libros apilados, una taza de café y un contrato con una pluma"></div>
+
+        <!-- Librero giratorio: js/efectos.js pone los libros -->
+        <div class="librero" id="librero" role="group" aria-roledescription="carrusel" aria-label="Libros y contratos de la tienda" hidden>
+          <div class="librero__fondo" aria-hidden="true"></div>
+          <div class="librero__escena" aria-hidden="true">
+            <div class="librero__riel"></div>
+          </div>
+          <div class="librero__ficha">
+            <div class="librero__datos">
+              <p class="librero__tipo"></p>
+              <p class="librero__titulo"><a></a></p>
+            </div>
+            <div class="librero__compra"></div>
+            <div class="librero__controles">
+              <button class="librero__boton" type="button" data-mueve="-1" aria-label="Anterior"><svg class="icono"><use href="#i-izquierda"/></svg></button>
+              <button class="librero__boton" type="button" data-mueve="1" aria-label="Siguiente"><svg class="icono"><use href="#i-derecha"/></svg></button>
+              <button class="librero__boton" type="button" data-pausa aria-label="Detener el movimiento"><svg class="icono"><use href="#i-pausa"/></svg></button>
+              <span class="librero__avance" aria-hidden="true"><span></span></span>
+            </div>
+          </div>
+        </div>
+
         <div class="contenedor portada__contenido">
           <div class="portada__texto">
-            <h1 class="portada__titulo">Papeles en regla,<br>páginas en línea.</h1>
-            <p class="portada__parrafo">Ebooks de inteligencia artificial, derecho y desarrollo web. Muy pronto, contratos listos para llenar y compendios de leyes mexicanas.</p>
-            <div class="botones">
+            <h1 class="portada__titulo" data-sube>Papeles en regla,<br><em>páginas en línea.</em></h1>
+            <p class="portada__parrafo" data-aparece>Ebooks de inteligencia artificial, derecho y desarrollo web. Muy pronto, contratos listos para llenar y compendios de leyes mexicanas.</p>
+            <div class="botones" data-aparece>
               <a class="boton" href="#categoria-ebooks">Ver los ebooks</a>
               <a class="boton boton--borde boton--claro" href="#tienda">Toda la tienda</a>
             </div>
@@ -95,12 +123,45 @@
         </ul>
       </div>
 
-      <div class="contenedor seccion seccion--sin-pie">
+      <!-- Cinta de palabras: avanza cuando bajas la página -->
+      <div class="cinta" aria-hidden="true">
+        <div class="cinta__tira">
+          <span>Inteligencia artificial</span><span>Contratos</span><span>Desarrollo web</span><span>Compendios de leyes</span><span>Derecho mexicano</span>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <h2 class="titulo-1 seccion__titulo" data-sube>Para <em>empezar</em></h2>
+        <div class="rejilla rejilla--cinco" id="inicio-destacados" data-escalera></div>
+      </div>
+
+      <!-- Panel oscuro: el título se queda fijo y los expedientes pasan a distinta velocidad -->
+      <div class="noche" id="noche">
+        <div class="contenedor noche__rejilla">
+          <div class="noche__texto">
+            <p class="noche__aviso">Próximamente</p>
+            <h2 class="titulo-1" data-sube>Seis documentos<br><em>para no firmar a&nbsp;ciegas</em></h2>
+            <p data-aparece>Cinco contratos y un aviso de privacidad, en Word para llenarlos y en PDF para leerlos. Los estamos revisando contra la ley vigente antes de ponerlos a la venta.</p>
+            <a class="boton boton--crema" href="#categoria-contratos" data-aparece>Ver los contratos</a>
+          </div>
+          <div class="noche__columnas" id="noche-columnas"></div>
+        </div>
+      </div>
+
+      <div class="contenedor seccion">
+        <div class="seccion__intro">
+          <h2 class="titulo-1" data-sube>Así van a ser <em>por dentro</em></h2>
+          <p data-aparece>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra.</p>
+        </div>
+        <div id="inicio-muestra" data-aparece></div>
+      </div>
+
+      <div class="contenedor seccion seccion--sin-cabeza">
         <div class="seccion__cabeza">
-          <h2 class="titulo-2">Explora por categoría</h2>
+          <h2 class="titulo-1" data-sube>Explora <em>por categoría</em></h2>
           <a class="enlace-fuerte" href="#tienda">Ver toda la tienda</a>
         </div>
-        <div class="categorias">
+        <div class="categorias" data-escalera>
           <a class="categoria textura-piel" href="#categoria-ebooks"><svg class="icono categoria__icono"><use href="#i-libro"/></svg><span class="categoria__nombre">Ebooks</span><span data-cuenta="ebooks" data-unidad="libros"></span></a>
           <a class="categoria textura-piel" href="#categoria-ia"><svg class="icono categoria__icono"><use href="#i-chip"/></svg><span class="categoria__nombre">Inteligencia artificial</span><span data-cuenta="ia" data-unidad="libros"></span></a>
           <a class="categoria textura-piel" href="#categoria-contratos"><svg class="icono categoria__icono"><use href="#i-firma"/></svg><span class="categoria__nombre">Contratos</span><span data-cuenta="contratos" data-unidad="archivos"></span></a>
@@ -110,25 +171,23 @@
         </div>
       </div>
 
-      <div class="contenedor seccion">
-        <h2 class="titulo-2 seccion__titulo">Para empezar</h2>
-        <div class="rejilla rejilla--cinco" id="inicio-destacados"></div>
-      </div>
-
-      <div class="contenedor seccion seccion--sin-cabeza">
-        <div class="seccion__intro">
-          <h2 class="titulo-2">Así van a ser los contratos</h2>
-          <p>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra. Los estamos revisando contra la ley vigente antes de ponerlos a la venta.</p>
+      <div class="contenedor seccion seccion--sin-cabeza historia">
+        <div class="historia__foto" data-foto>
+          <img src="images/escritorio.webp" alt="Escritorio de madera con libros apilados, una taza de café y un contrato con una pluma" width="1500" height="940" loading="lazy">
         </div>
-        <div id="inicio-muestra"></div>
+        <div class="historia__texto">
+          <h2 class="titulo-1" data-sube>Un abogado<br><em>que también programa</em></h2>
+          <p data-aparece>En español, la palabra código sirve para dos cosas: el que se cita en un juzgado y el que se escribe en una computadora. Esta librería junta los dos.</p>
+          <a class="boton boton--borde" href="#autor" data-aparece>Conoce al autor</a>
+        </div>
       </div>
 
-      <div class="anuncio textura-piel">
+      <div class="anuncio textura-piel" id="anuncio">
         <div class="contenedor anuncio__contenido">
           <div class="anuncio__texto">
-            <h2 class="titulo-1">Cuando la ley cambia, tu contrato también</h2>
-            <p>Próximamente, una suscripción para descargar todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
-            <a class="boton boton--crema" href="#suscripcion">Ver cómo va a funcionar</a>
+            <h2 class="titulo-1" data-sube>Cuando la ley cambia, <em>tu contrato también</em></h2>
+            <p data-aparece>Próximamente, una suscripción para descargar todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
+            <a class="boton boton--crema" href="#suscripcion" data-aparece>Ver cómo va a funcionar</a>
           </div>
           <div class="anuncio__portadas" aria-hidden="true">
             <img src="images/portadas/renta.webp" alt="" width="600" height="800" loading="lazy">
@@ -139,8 +198,8 @@
       </div>
 
       <div class="contenedor seccion">
-        <h2 class="titulo-2 seccion__titulo">Antes de comprar</h2>
-        <div class="preguntas">
+        <h2 class="titulo-1 seccion__titulo" data-sube>Antes de <em>comprar</em></h2>
+        <div class="preguntas" data-escalera>
           <details class="preguntas__item" open>
             <summary>¿Cuándo recibo mi archivo?</summary>
             <p>En cuanto se aprueba el pago con tarjeta. La descarga y la copia por correo las entrega Payhip.</p>
@@ -223,7 +282,7 @@
               </select>
             </div>
           </div>
-          <div class="rejilla" id="lista-productos"></div>
+          <div class="rejilla" id="lista-productos" data-escalera></div>
           <div class="vacio" id="sin-resultados" hidden>
             <h2 class="titulo-2">No encontramos nada con esos datos</h2>
             <p>Prueba con otra palabra o quita los filtros. Si buscas un contrato que no está, escríbenos a jonathan.lopez05@icloud.com.</p>
@@ -480,7 +539,7 @@
           </div>
         </div>
         <h2 class="titulo-2 seccion__titulo">Libros de Jonathan Lopez</h2>
-        <div class="rejilla rejilla--cuatro" id="autor-libros"></div>
+        <div class="rejilla rejilla--cuatro" id="autor-libros" data-escalera></div>
       </div>
     </section>
 
@@ -489,21 +548,21 @@
       <div class="contenedor seccion nosotros">
         <div class="nosotros__foto" role="img" aria-label="Librero de madera con los compendios y ebooks de la tienda, y una taza de café"></div>
         <div>
-          <h1 class="titulo-1" tabindex="-1">Un abogado que también programa</h1>
+          <h1 class="titulo-1" tabindex="-1" data-sube>Un abogado <em>que también programa</em></h1>
           <p class="entrada">En español, la palabra código sirve para dos cosas: el que se cita en un juzgado y el que se escribe en una computadora. Esta librería junta los dos.</p>
           <p class="entrada">Aquí encuentras libros para trabajar mejor con inteligencia artificial y, muy pronto, contratos que se entienden y leyes que se pueden consultar.</p>
           <a class="boton boton--borde" href="#autor">Conoce al autor</a>
         </div>
       </div>
 
-      <div class="contenedor principios">
+      <div class="contenedor principios" data-escalera>
         <div><svg class="icono"><use href="#i-hoja"/></svg><h2 class="titulo-3">Se entiende</h2><p>Frases cortas y campos marcados. Si una cláusula necesita explicación, la guía la explica.</p></div>
         <div><svg class="icono"><use href="#i-ley"/></svg><h2 class="titulo-3">Se puede comprobar</h2><p>Cada archivo dice en qué artículo se apoya, para que lo revises tú o tu abogado.</p></div>
         <div><svg class="icono"><use href="#i-gira"/></svg><h2 class="titulo-3">Se actualiza</h2><p>Cuando cambia la ley, cambia el archivo, y te decimos qué línea es distinta.</p></div>
       </div>
 
       <div class="textura-piel cifras">
-        <ul class="contenedor cifras__lista">
+        <ul class="contenedor cifras__lista" data-escalera>
           <li><strong>60</strong>lecciones en el primer ebook</li>
           <li><strong>66</strong>prompts listos para copiar</li>
           <li><strong>6</strong>contratos y avisos en camino</li>
@@ -521,7 +580,7 @@
     <section class="vista" data-vista="suscripcion" hidden>
       <div class="contenedor seccion suscripcion">
         <div class="suscripcion__texto">
-          <h1 class="titulo-1" tabindex="-1">Todos los contratos y compendios, siempre al día</h1>
+          <h1 class="titulo-1" data-sube tabindex="-1">Todos los contratos y compendios, <em>siempre al día</em></h1>
           <p class="entrada">Si hay una reforma, recibes la versión nueva con el cambio marcado, línea por línea. Los ebooks se compran aparte.</p>
           <p class="modo-prueba" data-solo-prueba hidden><strong>Modo de prueba.</strong> No se hace ningún cobro.</p>
 
@@ -690,12 +749,9 @@
     </section>
   </main>
 
-  <footer class="pie textura-piel">
+  <footer class="pie pie--noche" id="pie">
     <div class="contenedor pie__columnas">
-      <div>
-        <p class="pie__frase">Leída que fue esta página, la firma su autor en la Ciudad de México.</p>
-        <p class="pie__firma">Del Clic a la Firma</p>
-      </div>
+      <p class="pie__frase" data-sube>Leída que fue esta página, la firma su autor en la <em>Ciudad de México.</em></p>
       <nav class="pie__enlaces" aria-label="Tienda">
         <p class="pie__titulo">Tienda</p>
         <a href="#categoria-contratos">Contratos</a>
@@ -713,6 +769,10 @@
         <p class="pie__titulo">Contacto</p>
         <p>jonathan.lopez05@icloud.com<br>La Paz, Estado de México</p>
       </div>
+    </div>
+    <div class="contenedor pie__marca" aria-hidden="true">
+      <p class="pie__nombre"><span>Del Clic</span> <span>a la Firma</span></p>
+      <svg class="pie__trazo" viewBox="40 618 526 122"><path pathLength="1" d="M52 700C96 640 152 616 158 650C164 690 92 738 92 706C92 668 206 640 232 662C250 678 214 712 240 710C276 706 296 650 330 652C356 654 318 706 350 704C392 700 402 672 440 672C486 672 508 686 552 662"/></svg>
     </div>
     <p class="contenedor pie__nota">Los contratos son modelos informativos y no sustituyen la asesoría de un abogado. Precios en pesos mexicanos. Claude es una marca de Anthropic; los ebooks sobre Claude son independientes y no oficiales.</p>
   </footer>
@@ -785,5 +845,6 @@
   <script src="js/datos.js" defer></script>
   <script src="js/utilidades.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/efectos.js" defer></script>
 </body>
 </html>

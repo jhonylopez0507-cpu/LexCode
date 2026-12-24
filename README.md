@@ -4,11 +4,13 @@
 
 Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y prepara contratos listos para llenar, compendios de leyes y una suscripción.
 
-El primer ebook, "Imagínalo. Dilo. Y se hace.", ya está a la venta. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
+Los dos primeros ebooks, "Imagínalo. Dilo. Y se hace." y "Pídelo. Compruébalo. Fírmalo.", ya están a la venta. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
 
 ## Qué encontrarás aquí
 
-- Inicio con categorías, productos destacados y una muestra de contrato que se llena sola.
+- Inicio con un librero en 3D: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
+- Títulos que suben, portadas que se inclinan y un panel de expedientes que avanza a distinta velocidad.
+- Categorías, productos destacados y una muestra de contrato que se llena sola.
 - Tienda con búsqueda, filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
 - Página de cada producto, con su índice o sus cláusulas de muestra.
 - Botón "Comprar ahora" que lleva al pago seguro con tarjeta en Payhip.
@@ -18,10 +20,13 @@ El primer ebook, "Imagínalo. Dilo. Y se hace.", ya está a la venta. El cobro y
 ```
 ├── index.html          Todas las pantallas y las plantillas
 ├── css/styles.css      Estilos (primero celular, luego computadora)
+├── css/efectos.css     Estilos del librero, los paneles y el pie
 ├── js/datos.js         Catálogo: aquí se agregan o cambian productos
 ├── js/utilidades.js    Pesos, fechas, cantidad en letra y validaciones
 ├── js/app.js           Estado, pantallas, acciones y eventos
+├── js/efectos.js       Librero giratorio y movimiento
 ├── images/             Fotos y portadas
+├── images/librero/     Portadas y lomos para el librero
 └── screenshots/        Capturas para este documento
 ```
 
@@ -38,6 +43,8 @@ El primer ebook, "Imagínalo. Dilo. Y se hace.", ya está a la venta. El cobro y
 - HTML semántico, con etiquetas `<template>` para las piezas que se repiten.
 - CSS con variables, Grid, Flexbox y media queries. Nombres de clase estilo BEM.
 - JavaScript sin librerías ni compilación.
+- Librero en 3D hecho con `perspective` y `rotateY` de CSS. JavaScript calcula el lugar y el giro de cada tomo, y acomoda sus tres caras por separado para que también se vea completo en Safari.
+- Las animaciones usan `transform` y `opacity`, y se detienen cuando no se ven. Si el equipo pide "menos movimiento", la página se queda quieta.
 - Navegación por la dirección (`#tienda`, `#producto-claude`), así funciona el botón "Atrás".
 - Los favoritos se guardan con `localStorage`. Si el navegador lo bloquea, la tienda sigue funcionando.
 - Accesibilidad: etiquetas en los campos, manejo del foco y enlace para saltar al contenido.
@@ -60,7 +67,9 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 2. En `js/datos.js`, busca el producto y borra la línea `enPreparacion: true,`.
 3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
 
-**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`.
+**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`).
+
+**Quitar el movimiento:** borra en `index.html` la línea de `js/efectos.js`. La tienda funciona igual.
 
 **Importante:** los archivos que se venden (PDF y Word) nunca van en este repositorio, porque es público y cualquiera podría descargarlos sin pagar. Payhip los entrega después del pago.
 

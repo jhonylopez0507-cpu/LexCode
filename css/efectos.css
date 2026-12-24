@@ -1,0 +1,862 @@
+/* =========================================================
+   Del Clic a la Firma · portada con movimiento
+   Trabaja junto con js/efectos.js.
+   1. Títulos que suben y elementos que aparecen
+   2. Librero giratorio
+   3. Cinta de palabras
+   4. Portadas que se inclinan, círculo "Ver" y clic
+   5. Panel oscuro con los expedientes
+   6. Historia y abanico
+   7. Pie con el nombre grande
+   8. Pantallas grandes
+   La clase "con-efectos" la pone el JavaScript. Sin ella
+   (o con "menos movimiento" en el equipo) todo se ve quieto.
+   ========================================================= */
+
+:root {
+  --noche: #14213d;
+  --noche-honda: #0d172c;
+  --suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 1. Títulos que suben y elementos que aparecen ---------- */
+.titulo-1 em,
+.portada__titulo em,
+.pie__frase em {
+  font-style: italic;
+}
+
+/* El relleno mete en la caja las colas de la g y la p. Sin él, Safari las corta */
+.palabra,
+.palabra > span {
+  display: inline-block;
+  margin: -0.25em -0.2em -0.3em;
+  padding: 0.25em 0.2em 0.3em;
+}
+
+.palabra {
+  clip-path: inset(0);
+}
+
+.seccion__cabeza {
+  row-gap: 10px;
+}
+
+.con-efectos [data-sube]:not(.se-separa) {
+  visibility: hidden;
+}
+
+.con-efectos [data-sube] .palabra > span {
+  transform: translateY(100%) rotate(3deg);
+  transform-origin: 0 100%;
+  transition: transform 1s var(--suave);
+  transition-delay: calc(var(--renglon, 0) * 0.11s);
+}
+
+.con-efectos [data-sube].se-ve .palabra > span {
+  transform: none;
+}
+
+.con-efectos [data-aparece],
+.con-efectos [data-escalera] > * {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.9s var(--suave);
+}
+
+.con-efectos [data-aparece] {
+  transition-delay: 0.18s;
+}
+
+.con-efectos [data-aparece].se-ve,
+.con-efectos [data-escalera].se-ve > * {
+  opacity: 1;
+  transform: none;
+}
+
+.con-efectos [data-escalera] > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.con-efectos [data-escalera] > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.con-efectos [data-escalera] > :nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+.con-efectos [data-escalera] > :nth-child(5) {
+  transition-delay: 0.32s;
+}
+
+.con-efectos [data-escalera] > :nth-child(6) {
+  transition-delay: 0.4s;
+}
+
+/* Cada pantalla entra con suavidad */
+.con-efectos .vista {
+  animation: vista-entra 0.45s ease-out;
+}
+
+@keyframes vista-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- 2. Librero giratorio ----------
+   --u    una unidad del librero (los libros miden de 20 a 24)
+   --base distancia del borde de abajo a los pies de los libros
+   La perspectiva es la misma de la foto del fondo. */
+.librero {
+  --u: 11px;
+  --base: 150px;
+  position: relative;
+  height: 452px;
+  overflow: hidden;
+  background: #3a2114;
+  color: var(--crema);
+}
+
+.librero__fondo {
+  position: absolute;
+  left: calc(50% - var(--u) * 50);
+  top: calc(100% - var(--base) - var(--u) * 38.17);
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 48.35);
+  background: url("../images/librero/mesa.webp") 0 0 / 100% 100%;
+  -webkit-mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+
+.librero__escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.librero__escena--arrastra {
+  cursor: grabbing;
+}
+
+/* Cada tomo es un punto de la mesa y sus tres caras se giran por separado, con la misma
+   perspectiva. No usa preserve-3d porque el motor de Safari deja caras sin pintar cuando
+   son muchas. Cuál tapa a cuál lo decide efectos.js con z-index. */
+.librero__riel,
+.tomo {
+  position: absolute;
+  width: 0;
+  height: 0;
+  perspective: calc(var(--u) * 86);
+  perspective-origin: 0 calc(var(--u) * -14);
+}
+
+.librero__riel {
+  bottom: var(--base);
+  left: 50%;
+}
+
+.con-efectos .librero__escena {
+  transition: opacity 0.5s ease-out;
+}
+
+.con-efectos .librero:not(.librero--listo) .librero__escena {
+  opacity: 0;
+}
+
+.librero__sombra {
+  position: absolute;
+  bottom: 0;
+  height: calc(var(--u) * 21);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.librero__sombra--fila {
+  left: calc(var(--u) * -48);
+  width: calc(var(--u) * 96);
+  background: linear-gradient(
+    to top,
+    rgba(28, 11, 4, 0) 0,
+    rgba(28, 11, 4, 0.72) 10%,
+    rgba(28, 11, 4, 0.6) 60%,
+    rgba(28, 11, 4, 0) 100%
+  );
+  transform: translateZ(calc(var(--u) * 1.3)) rotateX(90deg);
+}
+
+.librero__sombra--centro {
+  left: calc(var(--u) * -12);
+  width: calc(var(--u) * 26);
+  background: radial-gradient(
+    closest-side,
+    rgba(28, 11, 4, 0.75),
+    rgba(28, 11, 4, 0)
+  );
+  transform: translateZ(calc(var(--u) * 6)) rotateX(90deg);
+}
+
+.tomo {
+  bottom: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.tomo__cara {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ancho) / -2);
+  width: var(--ancho);
+  height: var(--alto);
+  overflow: hidden;
+  background-color: var(--color);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.tomo__cara img {
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.tomo__cara::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tomo__frente {
+  border-radius: 0 4px 4px 0;
+}
+
+.tomo__frente::after {
+  background: linear-gradient(
+    102deg,
+    rgba(255, 244, 220, 0.2) 0,
+    rgba(255, 244, 220, 0) 34%,
+    rgba(30, 10, 0, 0.16) 100%
+  );
+}
+
+.tomo__atras::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1));
+}
+
+.tomo__lomo {
+  left: calc(var(--grueso) / -2);
+  width: var(--grueso);
+}
+
+.tomo__lomo::after {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.4) 0,
+    rgba(255, 246, 226, 0.2) 26%,
+    rgba(255, 246, 226, 0) 54%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+
+/* Los expedientes traen una pestaña arriba: el resto empieza más abajo */
+.tomo--carpeta .tomo__frente {
+  background: none;
+}
+
+.tomo--carpeta .tomo__frente::after {
+  top: 7%;
+}
+
+.tomo--carpeta .tomo__atras,
+.tomo--carpeta .tomo__lomo {
+  height: calc(var(--alto) * 0.93);
+}
+
+/* Datos del libro que está de frente */
+.librero__ficha {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 30px var(--margen) 16px;
+  background: linear-gradient(
+    rgba(34, 16, 8, 0),
+    rgba(34, 16, 8, 0.78) 34%,
+    rgba(34, 16, 8, 0.9)
+  );
+}
+
+.librero__datos,
+.librero__compra {
+  transition:
+    opacity 0.22s,
+    transform 0.4s var(--suave);
+}
+
+.librero__ficha--cambia .librero__datos,
+.librero__ficha--cambia .librero__compra {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.librero__tipo {
+  font-size: 15px;
+  line-height: 1.3;
+  color: #ecd9c0;
+}
+
+.librero__titulo {
+  display: grid;
+  align-items: center;
+  min-height: 2.5em;
+  font: 700 clamp(15.5px, 4.5vw, 20px) / 1.25 var(--serif);
+  text-wrap: balance;
+}
+
+.librero__titulo a {
+  color: var(--crema);
+  text-decoration: none;
+}
+
+.librero__titulo a:hover {
+  text-decoration: underline;
+}
+
+.librero__compra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.librero__precio {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Lo que aún no se vende: el aviso va sobre el botón y así el título tiene su lugar */
+.librero__compra--pronto {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.librero__compra--pronto .librero__precio {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.librero__compra .boton {
+  border-color: var(--oro);
+  background: var(--oro);
+  color: var(--tinta);
+}
+
+.librero__compra .boton:hover {
+  border-color: var(--crema);
+  background: var(--crema);
+}
+
+.librero__compra .boton--borde {
+  border-color: rgba(255, 243, 224, 0.6);
+  background: rgba(34, 16, 8, 0.4);
+  color: var(--crema);
+}
+
+.librero__controles {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+}
+
+.librero__boton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 243, 224, 0.5);
+  border-radius: 50%;
+  background: rgba(34, 16, 8, 0.4);
+  color: var(--crema);
+}
+
+.librero__boton:hover {
+  border-color: var(--oro);
+  color: var(--oro);
+}
+
+.librero__boton:focus-visible,
+.librero__compra .boton:focus-visible,
+.librero__titulo a:focus-visible {
+  outline-color: var(--oro);
+}
+
+.librero__avance {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 243, 224, 0.25);
+}
+
+.librero__avance span {
+  display: block;
+  height: 100%;
+  background: var(--oro);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.librero__avance--corre span {
+  animation: avanza var(--espera, 4s) linear forwards;
+}
+
+@keyframes avanza {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 3. Cinta de palabras ---------- */
+.cinta {
+  overflow: hidden;
+  padding-block: clamp(16px, 2vw, 26px);
+  background: var(--noche);
+  color: #f6e6d2;
+}
+
+.cinta__tira {
+  display: flex;
+  width: max-content;
+  font: italic 500 clamp(24px, 3.2vw, 42px) / 1.25 var(--serif);
+}
+
+.cinta__tira span {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.cinta__tira span::after {
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline: 0.75em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 10 176 176' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 18V30M29 27L38 36M75 27L66 36M22 49H35' stroke='%23e8c67a' stroke-width='9'/%3E%3Cpath d='M52 46V134L74 114L89 148L108 140L93 107H122Z' fill='%23fff3e0'/%3E%3Cpath d='M99 144C108 172 128 176 139 152C150 126 162 122 157 145C153 166 166 165 181 143' stroke='%23e8c67a' stroke-width='11'/%3E%3C/svg%3E")
+    50% / contain no-repeat;
+}
+
+/* ---------- 4. Portadas que se inclinan, círculo "Ver" y clic ---------- */
+.con-efectos .tarjeta__portada,
+.con-efectos .producto__portada {
+  perspective: 760px;
+}
+
+.con-efectos .tarjeta__portada img,
+.con-efectos .producto__portada img {
+  transition: transform 0.45s var(--suave);
+}
+
+.con-efectos .se-inclina .tarjeta__portada img,
+.con-efectos .se-inclina.producto__portada img {
+  transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.circulo {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.circulo span {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  background: var(--noche);
+  color: var(--crema);
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--suave);
+}
+
+.circulo--visible span {
+  opacity: 0.94;
+  transform: none;
+}
+
+/* Los rayitos del logo salen en cada clic */
+.clic {
+  position: fixed;
+  z-index: 26;
+  width: 46px;
+  height: 46px;
+  margin: -40px 0 0 -40px;
+  fill: none;
+  stroke: #d99a2b;
+  stroke-width: 9;
+  stroke-linecap: round;
+  pointer-events: none;
+  animation: clic 0.45s ease-out forwards;
+}
+
+@keyframes clic {
+  from {
+    opacity: 1;
+    transform: scale(0.35);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* ---------- 5. Panel oscuro con los expedientes ---------- */
+.noche {
+  overflow: hidden;
+  overflow: clip; /* deja que el título se quede fijo */
+  margin-inline: clamp(8px, 1.4vw, 22px);
+  border-radius: clamp(22px, 3vw, 42px);
+  background: radial-gradient(
+    110% 80% at 10% 0,
+    #2a4076 0,
+    var(--noche) 48%,
+    var(--noche-honda) 100%
+  );
+  color: #ece0cd;
+}
+
+.noche__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px clamp(32px, 5vw, 84px);
+  padding-block: clamp(48px, 7vw, 104px);
+}
+
+.noche__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 19px;
+}
+
+.noche__texto .titulo-1 {
+  color: var(--crema);
+}
+
+.noche__aviso {
+  padding: 4px 14px;
+  border: 1.5px solid var(--oro);
+  border-radius: 20px;
+  color: var(--oro);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.noche__columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.noche__columna {
+  display: grid;
+  align-content: start;
+  gap: clamp(26px, 3vw, 44px);
+}
+
+.noche__columna:nth-child(2) {
+  margin-top: clamp(36px, 6vw, 90px);
+}
+
+.expediente {
+  display: block;
+  color: var(--crema);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.expediente:hover {
+  color: var(--crema);
+}
+
+.expediente img {
+  width: 100%;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 14px 16px rgba(3, 7, 18, 0.55));
+  transition: transform 0.45s var(--suave);
+}
+
+.expediente:hover img {
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
+.expediente strong {
+  display: block;
+  font: 700 clamp(16px, 1.4vw, 19px) / 1.3 var(--serif);
+}
+
+.expediente:hover strong {
+  text-decoration: underline;
+}
+
+.expediente span {
+  color: #cfc6bb;
+  font-size: 16px;
+}
+
+/* ---------- 6. Historia y abanico ---------- */
+.historia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 30px clamp(32px, 5vw, 80px);
+}
+
+.historia__foto {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+}
+
+.historia__foto img {
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+}
+
+.con-efectos .historia__foto {
+  clip-path: inset(14% 11% 14% 11% round 34px);
+  transition: clip-path 1.2s var(--suave);
+}
+
+.con-efectos .historia__foto.se-ve {
+  clip-path: inset(0 round 18px);
+}
+
+.historia__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 19px;
+}
+
+/* --abre va de 0 (portadas encimadas) a 1 (abanico abierto) */
+.con-efectos .anuncio__portadas img:nth-child(1) {
+  transform: translate(calc(96% - var(--abre, 1) * 82%), calc(var(--abre, 1) * 14px)) rotate(calc(var(--abre, 1) * -10deg));
+}
+
+.con-efectos .anuncio__portadas img:nth-child(3) {
+  transform: translate(calc(-96% + var(--abre, 1) * 82%), calc(var(--abre, 1) * 14px)) rotate(calc(var(--abre, 1) * 10deg));
+}
+
+/* ---------- 7. Pie con el nombre grande ---------- */
+.pie--noche {
+  overflow: hidden;
+  border-radius: clamp(22px, 3vw, 42px) clamp(22px, 3vw, 42px) 0 0;
+  background: linear-gradient(#182848, var(--noche-honda));
+}
+
+.pie--noche .pie__columnas {
+  padding-top: clamp(44px, 5vw, 76px);
+}
+
+.pie--noche .pie__frase {
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.4;
+}
+
+.pie__marca {
+  position: relative;
+  padding-block: clamp(20px, 3vw, 40px) clamp(26px, 4vw, 54px);
+}
+
+.pie__nombre {
+  color: var(--crema);
+  font: 700 16.6vw / 1.08 var(--serif);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.pie__nombre > span {
+  display: block;
+  clip-path: inset(-0.1em -0.2em -0.02em -0.2em);
+}
+
+.letra {
+  display: inline-block;
+  white-space: pre;
+}
+
+.con-efectos .letra {
+  transform: translateY(115%);
+  transition: transform 1s var(--suave);
+  transition-delay: calc(var(--orden) * 0.035s);
+}
+
+.con-efectos .se-ve .letra {
+  transform: none;
+}
+
+.pie__trazo {
+  display: block;
+  width: min(74%, 520px);
+  margin: -1.2vw 0 0 auto;
+  fill: none;
+  stroke: var(--oro);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.con-efectos .pie__trazo path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.9s cubic-bezier(0.5, 0, 0.2, 1) 0.75s;
+}
+
+.con-efectos .se-ve .pie__trazo path {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- 8. Pantallas grandes ---------- */
+@media (max-width: 599px) {
+  .librero__compra {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .librero__compra .librero__precio {
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 901px) {
+  .portada--librero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(520px, calc(100vh - 128px), 700px);
+  }
+
+  .portada__contenido {
+    pointer-events: none;
+  }
+
+  .portada__texto {
+    max-width: min(460px, 35vw);
+    pointer-events: auto;
+  }
+
+  .portada--librero .portada__titulo {
+    font-size: clamp(31px, 3.55vw, 47px);
+  }
+
+  .portada--librero .portada__parrafo {
+    max-width: min(100%, 21em);
+    font-size: clamp(17px, 1.5vw, 20px);
+  }
+
+  .librero {
+    position: absolute;
+    inset: 0;
+    left: calc(
+      max(0px, 50vw - 620px) + var(--margen) + min(410px, 29.3vw)
+    ); /* empieza donde termina el texto */
+    height: auto;
+    background: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 27%);
+    mask-image: linear-gradient(90deg, transparent 2%, #000 27%);
+  }
+
+  .librero__ficha {
+    padding: 34px clamp(24px, 3vw, 44px) 18px 25%;
+  }
+
+  .noche__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+
+  .noche__texto {
+    position: sticky;
+    top: clamp(60px, 16vh, 150px);
+    align-self: start;
+  }
+
+  .noche__columnas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .historia {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .pie--noche .pie__columnas {
+    grid-template-columns: 1.7fr 1fr 1.1fr 1.2fr;
+  }
+
+  .pie__nombre {
+    font-size: min(9.3vw, 122px);
+  }
+
+  .pie__nombre > span {
+    display: inline-block;
+  }
+
+  .pie__trazo {
+    width: 40%;
+    margin-top: -10px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .librero__ficha {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px 26px;
+    padding-block: 40px 24px;
+  }
+
+  .librero__controles {
+    grid-column: auto;
+  }
+
+  .librero__avance {
+    position: absolute;
+    right: clamp(24px, 3vw, 44px);
+    bottom: 12px;
+    left: 25%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .librero__datos,
+  .librero__compra,
+  .expediente img {
+    transition: none;
+  }
+
+  .expediente:hover img {
+    transform: none;
+  }
+}

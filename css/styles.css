@@ -1850,7 +1850,7 @@ aside.panel {
 
 .plan__precio {
   margin-bottom: 12px;
-  font: 700 42px / 1.1 var(--serif);
+  font: 700 clamp(29px, 9.2vw, 42px) / 1.1 var(--serif);
 }
 
 .plan__precio span {
