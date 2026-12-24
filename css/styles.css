@@ -641,15 +641,15 @@ aside.panel {
   font-weight: 800;
 }
 
-.tarjeta--preparacion .tarjeta__precio {
+.tarjeta--boton .tarjeta__precio {
   flex: 1 1 100%;
 }
 
-.tarjeta--preparacion .tarjeta__favorito {
+.tarjeta--boton .tarjeta__favorito {
   order: 2;
 }
 
-.tarjeta--preparacion .boton {
+.tarjeta--boton .boton {
   flex: 1;
 }
 
@@ -1083,9 +1083,7 @@ aside.panel {
   margin-inline: auto;
   padding: clamp(22px, 3.4vw, 46px);
   background: var(--hoja);
-  box-shadow:
-    0 2px 3px rgba(30, 12, 4, 0.35),
-    0 24px 40px -10px rgba(30, 12, 4, 0.6);
+  box-shadow: 0 2px 3px rgba(30, 12, 4, 0.35), 0 24px 40px -10px rgba(30, 12, 4, 0.6);
   font-size: 18px;
   line-height: 1.62;
 }
@@ -1763,6 +1761,13 @@ aside.panel {
   object-fit: cover;
 }
 
+.autor__foto--iniciales {
+  background: #14213d;
+  border-color: #14213d;
+  color: var(--crema);
+  font: 700 clamp(54px, 7vw, 84px) / 1 var(--serif);
+}
+
 .autor__texto {
   flex: 1 1 300px;
   min-width: 0;
@@ -1859,6 +1864,10 @@ aside.panel {
 
 #plan-activo p {
   margin-block: 16px;
+}
+
+#plan-proximamente .boton {
+  margin-top: 18px;
 }
 
 .cambio {

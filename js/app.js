@@ -6,9 +6,9 @@
    4. Acciones del usuario
    5. Eventos y arranque
 
-   OJO: el pago y las descargas son de PRUEBA. Para vender de
-   verdad hay que conectar un servicio de pagos y entregar los
-   archivos desde un servidor (ver README).
+   Lo que está a la venta se cobra en Payhip (enlacePago).
+   El carrito, el pago y la biblioteca son de PRUEBA y están
+   ocultos con CARRITO_ACTIVO, en js/datos.js.
    ========================================================= */
 
 'use strict';
@@ -26,16 +26,15 @@ function filtrosIniciales() {
 
 // Lee lo guardado en el navegador y descarta lo que ya no exista
 function cargarEstado() {
-  const vacio = { carrito: [], favoritos: [], avisos: [], compras: [], suscripcion: null, pago: null };
+  const vacio = { carrito: [], favoritos: [], compras: [], suscripcion: null, pago: null };
   try {
     const guardado = JSON.parse(localStorage.getItem(CLAVE));
     if (!guardado) return vacio;
     const validos = (lista) => (Array.isArray(lista) ? lista.filter((id) => porId.has(id)) : []);
     const pago = guardado.pago && validos(guardado.pago.ids).length ? { ...guardado.pago, ids: validos(guardado.pago.ids) } : null;
     return {
-      carrito: validos(guardado.carrito).filter((id) => !porId.get(id).enPreparacion),
+      carrito: validos(guardado.carrito).filter((id) => !porId.get(id).enPreparacion && !porId.get(id).enlacePago),
       favoritos: validos(guardado.favoritos),
-      avisos: validos(guardado.avisos),
       compras: Array.isArray(guardado.compras) ? guardado.compras.filter((c) => c && porId.has(c.id)) : [],
       suscripcion: guardado.suscripcion || null,
       pago,
@@ -107,7 +106,7 @@ function tipoDe(producto) {
   return `${producto.tipo}, ${producto.aplica === 'Ciudad de México' ? 'CDMX' : 'todo México'}`;
 }
 
-const precioDe = (producto) => (producto.enPreparacion ? 'En preparación' : formatoPeso(producto.precio));
+const precioDe = (producto) => (producto.enPreparacion ? 'Próximamente' : formatoPeso(producto.precio));
 const total = (ids) => ids.reduce((suma, id) => suma + porId.get(id).precio, 0);
 const enCategoria = (categoria) => PRODUCTOS.filter((p) => categoria === 'todo' || p.categorias.includes(categoria));
 
@@ -124,6 +123,7 @@ function leerRuta() {
   if (!TITULOS[vista]) return { vista: 'inicio', dato: '' };
   if (vista === 'producto' && !porId.has(dato)) return { vista: 'tienda', dato: '' };
   if (vista === 'categoria' && !CATEGORIAS[dato]) return { vista: 'tienda', dato: '' };
+  if (!CARRITO_ACTIVO && ['carrito', 'pago', 'listo', 'biblioteca'].includes(vista)) return { vista: 'tienda', dato: '' };
   return { vista, dato };
 }
 
@@ -147,11 +147,13 @@ function crearTarjeta(producto) {
   favorito.setAttribute('aria-label', `Favorito: ${producto.titulo}`);
 
   const pie = $('.tarjeta__pie', tarjeta);
+  tarjeta.classList.toggle('tarjeta--boton', Boolean(producto.enPreparacion || producto.enlacePago));
   if (producto.enPreparacion) {
-    tarjeta.classList.add('tarjeta--preparacion');
-    pie.append(crearBoton({
-      clase: 'boton boton--borde boton--chico', accion: 'avisar', id: producto.id, foco: 'principal',
-      texto: estado.avisos.includes(producto.id) ? 'Te avisaremos' : 'Avísame',
+    pie.append(crearAviso(producto, 'boton boton--borde boton--chico'));
+  } else if (producto.enlacePago) {
+    pie.append(crearEnlacePago(producto, {
+      clase: 'boton boton--chico', texto: 'Comprar', id: producto.id, foco: 'principal',
+      etiqueta: `Comprar: ${producto.titulo}`,
     }));
   } else if (estado.carrito.includes(producto.id)) {
     pie.append(crearBoton({
@@ -165,6 +167,29 @@ function crearTarjeta(producto) {
     }));
   }
   return tarjeta;
+}
+
+// Botón que lleva a la página de pago real del producto
+function crearEnlacePago(producto, opciones) {
+  const boton = crearBoton(opciones);
+  const enlace = crear('a', boton.className);
+  enlace.append(...boton.childNodes);
+  Object.assign(enlace.dataset, boton.dataset);
+  delete enlace.dataset.accion;
+  if (opciones.etiqueta) enlace.setAttribute('aria-label', opciones.etiqueta);
+  enlace.href = producto.enlacePago;
+  return enlace;
+}
+
+// Botón que abre un correo ya escrito para pedir aviso de un producto
+const enlaceCorreo = (asunto) => `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}`;
+
+function crearAviso(producto, clase) {
+  const enlace = crear('a', clase, 'Avísame');
+  enlace.href = enlaceCorreo(`Avísame cuando salga: ${producto.titulo}`);
+  enlace.dataset.avisar = '';
+  enlace.setAttribute('aria-label', `Avísame por correo cuando salga: ${producto.titulo}`);
+  return enlace;
 }
 
 function pintarTarjetas(contenedor, productos) {
@@ -255,14 +280,17 @@ function crearMuestra(producto) {
 }
 
 function detallesDe(producto) {
-  if (producto.categorias[0] === 'contratos') {
-    return [['Formato', producto.formato], ['Aplica en', producto.aplica], ['Base legal', producto.ley], ['Páginas', '[PÁGINAS]'], ['Última revisión', '[FECHA]'], ['Idioma', 'Español']];
-  }
-  if (producto.tipo === 'Compendio') {
-    return [['Formato', producto.formato], ['Contiene', `${producto.partes.length} leyes`], ['Fuente', 'Texto oficial vigente'], ['Páginas', '[PÁGINAS]'], ['Última revisión', '[FECHA]'], ['Idioma', 'Español']];
-  }
-  const pendiente = producto.enPreparacion ? 'En preparación' : null;
-  return [['Formato', producto.formato], ['Contiene', producto.contiene || `${producto.partes.length} capítulos`], ['Páginas', pendiente || producto.paginas || '[PÁGINAS]'], ['Edición', pendiente || '[FECHA]'], ['Idioma', 'Español']];
+  const unidades = { Ebook: 'capítulos', Compendio: 'leyes' };
+  const unidad = unidades[producto.tipo];
+  return [
+    ['Formato', producto.formato],
+    ['Contiene', producto.contiene || (unidad ? `${producto.partes.length} ${unidad}` : '')],
+    ['Aplica en', producto.aplica],
+    ['Base legal', producto.ley],
+    ['Páginas', producto.paginas],
+    ['Edición', producto.enPreparacion ? 'Próximamente' : producto.edicion],
+    ['Idioma', 'Español'],
+  ].filter(([, valor]) => valor); // solo se muestra lo que ya se sabe
 }
 
 const lineas = (pares) => pares.map(([titulo, texto]) => {
@@ -294,7 +322,9 @@ function pintarProducto(id) {
   const acciones = [];
   const datos = { id, foco: 'principal' };
   if (producto.enPreparacion) {
-    acciones.push(crearBoton({ clase: 'boton', accion: 'avisar', texto: estado.avisos.includes(id) ? 'Te avisaremos' : 'Avísame', ...datos }));
+    acciones.push(crearAviso(producto, 'boton'));
+  } else if (producto.enlacePago) {
+    acciones.push(crearEnlacePago(producto, { clase: 'boton', simbolo: 'carrito', texto: 'Comprar ahora', ...datos }));
   } else if (estado.carrito.includes(id)) {
     acciones.push(
       crearBoton({ clase: 'boton boton--verde', simbolo: 'ok', accion: 'ver-carrito', texto: 'Ver en el carrito', ...datos }),
@@ -307,6 +337,7 @@ function pintarProducto(id) {
     );
   }
   $('#producto-acciones').replaceChildren(...acciones);
+  mostrar($('#producto-pago-real'), Boolean(producto.enlacePago));
 
   const favorito = $('#producto-favorito');
   const esFavorito = estado.favoritos.includes(id);
@@ -315,8 +346,8 @@ function pintarProducto(id) {
   favorito.setAttribute('aria-pressed', esFavorito);
   $('span', favorito).textContent = esFavorito ? 'En tus favoritos' : 'Guardar en favoritos';
 
-  mostrar($('#producto-comprado'), estado.compras.some((c) => c.id === id && c.confirmado));
-  mostrar($('#producto-en-suscripcion'), producto.tipo !== 'Ebook');
+  mostrar($('#producto-comprado'), CARRITO_ACTIVO && estado.compras.some((c) => c.id === id && c.confirmado));
+  mostrar($('#producto-en-suscripcion'), producto.tipo !== 'Ebook' && !producto.enPreparacion);
 
   $('#producto-detalles').replaceChildren(...detallesDe(producto).map(([nombre, valor]) => {
     const renglon = crear('div', 'datos__renglon');
@@ -471,7 +502,9 @@ function pintarFavoritos() {
     const clase = 'boton boton--chico';
     let principal;
     if (producto.enPreparacion) {
-      principal = crearBoton({ clase: `${clase} boton--borde`, accion: 'avisar', id, foco: 'principal', texto: estado.avisos.includes(id) ? 'Te avisaremos' : 'Avísame' });
+      principal = crearAviso(producto, `${clase} boton--borde`);
+    } else if (producto.enlacePago) {
+      principal = crearEnlacePago(producto, { clase, id, foco: 'principal', texto: 'Comprar', etiqueta: `Comprar: ${producto.titulo}` });
     } else if (estado.carrito.includes(id)) {
       principal = crearBoton({ clase: `${clase} boton--verde`, accion: 'ver-carrito', id, foco: 'principal', texto: 'En el carrito' });
     } else {
@@ -484,8 +517,9 @@ function pintarFavoritos() {
 }
 
 function pintarSuscripcion() {
-  mostrar($('#plan-alta'), !estado.suscripcion);
-  mostrar($('#plan-activo'), Boolean(estado.suscripcion));
+  mostrar($('#plan-proximamente'), !CARRITO_ACTIVO);
+  mostrar($('#plan-alta'), CARRITO_ACTIVO && !estado.suscripcion);
+  mostrar($('#plan-activo'), CARRITO_ACTIVO && Boolean(estado.suscripcion));
 }
 
 function pintarBiblioteca() {
@@ -549,7 +583,7 @@ function pintar({ cambio = false } = {}) {
   $$('.vista').forEach((seccion) => mostrar(seccion, seccion.dataset.vista.split(' ').includes(ruta.vista)));
 
   const pintores = {
-    inicio: () => pintarTarjetas($('#inicio-destacados'), ['web', 'claude', 'renta', 'digital', 'abogados'].map((id) => porId.get(id))),
+    inicio: () => pintarTarjetas($('#inicio-destacados'), ['claude', 'abogados', 'primera', 'freelance', 'renta'].map((id) => porId.get(id))),
     tienda: () => pintarCatalogo(ruta),
     categoria: () => pintarCatalogo(ruta),
     producto: () => pintarProducto(ruta.dato),
@@ -598,7 +632,7 @@ function alternar(lista, id) {
 
 function agregar(id) {
   const producto = porId.get(id);
-  if (producto.enPreparacion || estado.carrito.includes(id)) return;
+  if (producto.enPreparacion || producto.enlacePago || estado.carrito.includes(id)) return;
   estado.carrito.push(id);
   avisar(`Agregado al carrito: ${producto.titulo}`);
 }
@@ -628,10 +662,6 @@ const ACCIONES = {
   agregar,
   quitar: (id) => { estado.carrito = estado.carrito.filter((otro) => otro !== id); },
   favorito: (id) => { estado.favoritos = alternar(estado.favoritos, id); },
-  avisar: (id) => {
-    estado.avisos = alternar(estado.avisos, id);
-    if (estado.avisos.includes(id)) avisar('Anotado. En la tienda real te escribiríamos cuando salga.');
-  },
   comprar: (id) => { agregar(id); guardar(); irA('#pago'); },
   'ver-carrito': () => irA('#carrito'),
   'quitar-filtros': quitarFiltros,
@@ -727,6 +757,12 @@ document.addEventListener('click', (evento) => {
     return;
   }
 
+  // Si el equipo no tiene programa de correo, al menos queda la dirección a la vista
+  if (evento.target.closest('[data-avisar]')) {
+    avisar(`Se abre tu correo. Si no se abre, escribe a ${CORREO}.`);
+    return;
+  }
+
   const boton = evento.target.closest('[data-accion]');
   if (!boton) return;
   const accion = ACCIONES[boton.dataset.accion];
@@ -781,9 +817,12 @@ $('#acepto').addEventListener('change', actualizarBotonSuscribir);
 window.addEventListener('hashchange', () => pintar({ cambio: true }));
 
 // Arranque
+$$('[data-solo-prueba]').forEach((elemento) => mostrar(elemento, CARRITO_ACTIVO));
+$$('[data-correo-asunto]').forEach((enlace) => { enlace.href = enlaceCorreo(enlace.dataset.correoAsunto); });
 $$('[data-cuenta]').forEach((hueco) => {
-  const cuantos = enCategoria(hueco.dataset.cuenta).length;
-  hueco.textContent = `${cuantos} ${hueco.dataset.unidad}`;
+  const productos = enCategoria(hueco.dataset.cuenta);
+  const hayVenta = productos.some((producto) => !producto.enPreparacion);
+  hueco.textContent = hayVenta ? `${productos.length} ${hueco.dataset.unidad}` : 'Próximamente';
 });
 $('#inicio-muestra').append(crearMuestraRenta());
 pintar({ cambio: location.hash !== '' });

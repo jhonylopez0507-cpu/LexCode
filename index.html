@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Del Clic a la Firma | Contratos, leyes y ebooks</title>
+  <title>Del Clic a la Firma | Ebooks de derecho, web e inteligencia artificial</title>
   <link rel="icon" href="favicon.ico" sizes="any">
-  <meta name="claude:search" content="Librería en línea de demostración con contratos, compendios de leyes mexicanas y ebooks de derecho y desarrollo web. Se puede buscar, filtrar, guardar favoritos, llenar un carrito y probar un pago que no cobra. Tiene estilo de librería clásica en tonos café.">
-  <meta name="description" content="Contratos listos para llenar, compendios de leyes mexicanas y ebooks de derecho y desarrollo web.">
+  <meta name="description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, en español y para México. Próximamente, contratos y compendios de leyes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
@@ -43,14 +42,14 @@
 
         <form class="buscador" id="buscador" role="search">
           <label class="solo-lector" for="busqueda">Buscar en la tienda</label>
-          <input class="buscador__campo" id="busqueda" type="search" autocomplete="off" placeholder="Contratos, leyes o ebooks">
+          <input class="buscador__campo" id="busqueda" type="search" autocomplete="off" placeholder="Ebooks, contratos o leyes">
           <button class="buscador__boton" type="submit" aria-label="Buscar"><svg class="icono"><use href="#i-lupa"/></svg></button>
         </form>
 
         <nav class="accesos" aria-label="Tus cosas">
-          <a class="accesos__enlace" href="#biblioteca"><svg class="icono"><use href="#i-libro"/></svg><span class="accesos__texto">Biblioteca</span></a>
+          <a class="accesos__enlace" href="#biblioteca" data-solo-prueba hidden><svg class="icono"><use href="#i-libro"/></svg><span class="accesos__texto">Biblioteca</span></a>
           <a class="accesos__enlace" href="#favoritos"><svg class="icono"><use href="#i-corazon"/></svg><span class="accesos__texto">Favoritos</span><span class="accesos__contador" id="contador-favoritos" hidden></span></a>
-          <a class="accesos__enlace" href="#carrito"><svg class="icono"><use href="#i-carrito"/></svg><span class="accesos__texto">Carrito</span><span class="accesos__contador" id="contador-carrito" hidden></span></a>
+          <a class="accesos__enlace" href="#carrito" data-solo-prueba hidden><svg class="icono"><use href="#i-carrito"/></svg><span class="accesos__texto">Carrito</span><span class="accesos__contador" id="contador-carrito" hidden></span></a>
         </nav>
       </div>
     </div>
@@ -78,10 +77,10 @@
         <div class="contenedor portada__contenido">
           <div class="portada__texto">
             <h1 class="portada__titulo">Papeles en regla,<br>páginas en línea.</h1>
-            <p class="portada__parrafo">Contratos listos para llenar, compendios de leyes mexicanas y ebooks de derecho y desarrollo web.</p>
+            <p class="portada__parrafo">Ebooks de inteligencia artificial, derecho y desarrollo web. Muy pronto, contratos listos para llenar y compendios de leyes mexicanas.</p>
             <div class="botones">
-              <a class="boton" href="#tienda">Ver la tienda</a>
-              <a class="boton boton--borde boton--claro" href="#suscripcion">Suscripción</a>
+              <a class="boton" href="#categoria-ebooks">Ver los ebooks</a>
+              <a class="boton boton--borde boton--claro" href="#tienda">Toda la tienda</a>
             </div>
           </div>
         </div>
@@ -90,24 +89,24 @@
       <div class="ventajas">
         <ul class="contenedor ventajas__lista">
           <li class="ventajas__item"><svg class="icono"><use href="#i-baja"/></svg><p><strong>Descarga al momento</strong><br>Con tarjeta, en cuanto pagas</p></li>
-          <li class="ventajas__item"><svg class="icono"><use href="#i-pago"/></svg><p><strong>Pagas como quieras</strong><br>Tarjeta, OXXO o SPEI</p></li>
-          <li class="ventajas__item"><svg class="icono"><use href="#i-ley"/></svg><p><strong>Con base legal</strong><br>Ley y fecha en cada archivo</p></li>
-          <li class="ventajas__item"><svg class="icono"><use href="#i-hoja"/></svg><p><strong>Word y PDF</strong><br>Para llenar y para leer</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-pago"/></svg><p><strong>Pago seguro</strong><br>Con tarjeta</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-ley"/></svg><p><strong>Pensado para México</strong><br>En español y con ejemplos de aquí</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-hoja"/></svg><p><strong>En PDF</strong><br>Para celular o computadora</p></li>
         </ul>
       </div>
 
       <div class="contenedor seccion seccion--sin-pie">
         <div class="seccion__cabeza">
-          <h2 class="titulo-2">Compra por categoría</h2>
+          <h2 class="titulo-2">Explora por categoría</h2>
           <a class="enlace-fuerte" href="#tienda">Ver toda la tienda</a>
         </div>
         <div class="categorias">
+          <a class="categoria textura-piel" href="#categoria-ebooks"><svg class="icono categoria__icono"><use href="#i-libro"/></svg><span class="categoria__nombre">Ebooks</span><span data-cuenta="ebooks" data-unidad="libros"></span></a>
+          <a class="categoria textura-piel" href="#categoria-ia"><svg class="icono categoria__icono"><use href="#i-chip"/></svg><span class="categoria__nombre">Inteligencia artificial</span><span data-cuenta="ia" data-unidad="libros"></span></a>
           <a class="categoria textura-piel" href="#categoria-contratos"><svg class="icono categoria__icono"><use href="#i-firma"/></svg><span class="categoria__nombre">Contratos</span><span data-cuenta="contratos" data-unidad="archivos"></span></a>
           <a class="categoria textura-piel" href="#categoria-compendios"><svg class="icono categoria__icono"><use href="#i-ley"/></svg><span class="categoria__nombre">Compendios de&nbsp;leyes</span><span data-cuenta="compendios" data-unidad="archivos"></span></a>
-          <a class="categoria textura-piel" href="#categoria-ebooks"><svg class="icono categoria__icono"><use href="#i-libro"/></svg><span class="categoria__nombre">Ebooks</span><span data-cuenta="ebooks" data-unidad="libros"></span></a>
           <a class="categoria textura-piel" href="#categoria-desarrollo"><svg class="icono categoria__icono"><use href="#i-codigo"/></svg><span class="categoria__nombre">Desarrollo web</span><span data-cuenta="desarrollo" data-unidad="archivos"></span></a>
-          <a class="categoria textura-piel" href="#categoria-ia"><svg class="icono categoria__icono"><use href="#i-chip"/></svg><span class="categoria__nombre">Inteligencia artificial</span><span data-cuenta="ia" data-unidad="libros"></span></a>
-          <a class="categoria textura-piel" href="#suscripcion"><svg class="icono categoria__icono"><use href="#i-gira"/></svg><span class="categoria__nombre">Suscripción</span><span>$129 al mes</span></a>
+          <a class="categoria textura-piel" href="#suscripcion"><svg class="icono categoria__icono"><use href="#i-gira"/></svg><span class="categoria__nombre">Suscripción</span><span>Próximamente</span></a>
         </div>
       </div>
 
@@ -118,8 +117,8 @@
 
       <div class="contenedor seccion seccion--sin-cabeza">
         <div class="seccion__intro">
-          <h2 class="titulo-2">Míralo por dentro antes de comprar</h2>
-          <p>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra. Tu archivo de Word trae marcados estos mismos campos.</p>
+          <h2 class="titulo-2">Así van a ser los contratos</h2>
+          <p>Cambia la renta y la cláusula se escribe sola, con la cantidad en letra. Los estamos revisando contra la ley vigente antes de ponerlos a la venta.</p>
         </div>
         <div id="inicio-muestra"></div>
       </div>
@@ -128,9 +127,8 @@
         <div class="contenedor anuncio__contenido">
           <div class="anuncio__texto">
             <h2 class="titulo-1">Cuando la ley cambia, tu contrato también</h2>
-            <p>Con la suscripción descargas todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
-            <p class="anuncio__precio">$129 <span>al mes</span></p>
-            <a class="boton boton--crema" href="#suscripcion">Ver la suscripción</a>
+            <p>Próximamente, una suscripción para descargar todos los contratos y compendios. Si hay una reforma, recibes la versión nueva con el cambio marcado.</p>
+            <a class="boton boton--crema" href="#suscripcion">Ver cómo va a funcionar</a>
           </div>
           <div class="anuncio__portadas" aria-hidden="true">
             <img src="images/portadas/renta.webp" alt="" width="600" height="800" loading="lazy">
@@ -145,23 +143,23 @@
         <div class="preguntas">
           <details class="preguntas__item" open>
             <summary>¿Cuándo recibo mi archivo?</summary>
-            <p>Con tarjeta, en cuanto se aprueba el pago. Con OXXO o SPEI, cuando el pago se confirma, que puede tardar hasta un día hábil. También te llega una copia por correo.</p>
+            <p>En cuanto se aprueba el pago con tarjeta. La descarga y la copia por correo las entrega Payhip.</p>
           </details>
           <details class="preguntas__item">
-            <summary>¿El contrato sirve en mi estado?</summary>
-            <p>Cada contrato dice dónde aplica. Los que se basan en leyes federales sirven en todo México. Los civiles, como el de arrendamiento, cambian en cada estado.</p>
+            <summary>¿Los ebooks sirven en mi estado?</summary>
+            <p>Sí. Se usan igual en todo México. Cuando un tema depende de la ley local, los ejemplos son de la Ciudad de México y el Estado de México, y te decimos cómo encontrar el artículo de tu estado.</p>
           </details>
           <details class="preguntas__item">
             <summary>¿Esto sustituye a un abogado?</summary>
-            <p>No. Son modelos para casos comunes. Si ya hay un conflicto o hay mucho dinero de por medio, consulta a un abogado antes de firmar.</p>
+            <p>No. Los ebooks enseñan un método y dan información general. Si ya hay un conflicto o hay mucho dinero de por medio, consulta a un abogado antes de firmar.</p>
           </details>
           <details class="preguntas__item">
-            <summary>¿Cómo cancelo la suscripción?</summary>
-            <p>Desde tu biblioteca, con un botón. No hay penalización y lo que ya descargaste se queda contigo.</p>
+            <summary>¿Cuándo salen los contratos y los compendios?</summary>
+            <p>En cuanto cada uno quede revisado contra la ley vigente. Toca "Avísame" en el que te interese y te escribimos cuando esté listo.</p>
           </details>
           <details class="preguntas__item">
             <summary>¿Puedo pedir factura o reembolso?</summary>
-            <p>La factura la pides al pagar, con tus datos fiscales. Devolvemos el dinero si se te cobró doble, el archivo falla o no se entregó, además de lo que te reconoce la ley. Consulta <a href="#legal-reembolsos">Facturas y reembolsos</a>.</p>
+            <p>La factura la pides por correo, con tus datos fiscales, dentro del mismo mes de tu compra. Devolvemos el dinero si se te cobró doble, el archivo falla o no se entregó, además de lo que te reconoce la ley. Consulta <a href="#legal-reembolsos">Facturas y reembolsos</a>.</p>
           </details>
         </div>
       </div>
@@ -260,6 +258,7 @@
               <svg class="icono"><use href="#i-corazon"/></svg><span></span>
             </button>
             <p class="nota" id="producto-comprado" hidden>Ya tienes este archivo. <a href="#biblioteca">Ver mi biblioteca</a>.</p>
+            <p class="nota" id="producto-pago-real" hidden>Pago con tarjeta en Payhip. Recibes tu PDF al aprobarse el pago.</p>
             <p class="nota" id="producto-en-suscripcion">También viene en la <a class="enlace-fuerte" href="#suscripcion">suscripción de $129 al mes</a>.</p>
           </div>
 
@@ -332,7 +331,7 @@
             <p class="resumen__renglon"><span id="carrito-cuenta"></span><span id="carrito-subtotal"></span></p>
             <p class="resumen__total"><span>Total</span><span id="carrito-total"></span></p>
             <a class="boton boton--ancho" href="#pago">Continuar al pago</a>
-            <p class="letra-chica">Precio final en pesos mexicanos. Aceptamos tarjeta, OXXO y SPEI.</p>
+            <p class="letra-chica">Precio final en pesos mexicanos.</p>
           </aside>
         </div>
       </div>
@@ -472,12 +471,12 @@
         </nav>
         <div class="autor">
           <!-- Cuando tengas tu foto, cambia este div por <img class="autor__foto" src="images/foto.jpg" alt="Jonathan Lopez"> -->
-          <div class="autor__foto">Tu foto</div>
+          <div class="autor__foto autor__foto--iniciales" aria-hidden="true">JL</div>
           <div class="autor__texto">
             <h1 class="titulo-1" tabindex="-1">Jonathan Lopez</h1>
             <p class="autor__cargo">Licenciado en Derecho y desarrollador web</p>
             <p>Escribo los contratos, los reviso contra la ley vigente y hago las páginas donde los encuentras. Cada archivo dice en qué ley se basa y cuándo lo revisé por última vez.</p>
-            <p>Cédula profesional: [TU CÉDULA]</p>
+            <!-- Si quieres mostrar tu cédula, agrega aquí: <p>Cédula profesional: 0000000</p> -->
           </div>
         </div>
         <h2 class="titulo-2 seccion__titulo">Libros de Jonathan Lopez</h2>
@@ -492,7 +491,7 @@
         <div>
           <h1 class="titulo-1" tabindex="-1">Un abogado que también programa</h1>
           <p class="entrada">En español, la palabra código sirve para dos cosas: el que se cita en un juzgado y el que se escribe en una computadora. Esta librería junta los dos.</p>
-          <p class="entrada">Aquí encuentras contratos que se entienden, leyes que se pueden consultar y libros para aprender a hacer páginas y cobrarlas bien.</p>
+          <p class="entrada">Aquí encuentras libros para trabajar mejor con inteligencia artificial y, muy pronto, contratos que se entienden y leyes que se pueden consultar.</p>
           <a class="boton boton--borde" href="#autor">Conoce al autor</a>
         </div>
       </div>
@@ -505,16 +504,16 @@
 
       <div class="textura-piel cifras">
         <ul class="contenedor cifras__lista">
-          <li><strong>6</strong>contratos y avisos</li>
-          <li><strong>9</strong>leyes y códigos en 3 compendios</li>
-          <li><strong>60</strong>lecciones en el curso de Claude</li>
+          <li><strong>60</strong>lecciones en el primer ebook</li>
           <li><strong>66</strong>prompts listos para copiar</li>
+          <li><strong>6</strong>contratos y avisos en camino</li>
+          <li><strong>9</strong>leyes y códigos en camino</li>
         </ul>
       </div>
 
       <div class="contenedor seccion">
         <h2 class="titulo-2">Escríbenos</h2>
-        <p class="entrada">Correo: jonathan.lopez05@icloud.com<br>Teléfono: Por correo<br>Domicilio: La Paz, Estado de México</p>
+        <p class="entrada">Correo: <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a><br>La Paz, Estado de México</p>
       </div>
     </section>
 
@@ -524,16 +523,21 @@
         <div class="suscripcion__texto">
           <h1 class="titulo-1" tabindex="-1">Todos los contratos y compendios, siempre al día</h1>
           <p class="entrada">Si hay una reforma, recibes la versión nueva con el cambio marcado, línea por línea. Los ebooks se compran aparte.</p>
-          <p class="modo-prueba"><strong>Modo de prueba.</strong> No se hace ningún cobro.</p>
+          <p class="modo-prueba" data-solo-prueba hidden><strong>Modo de prueba.</strong> No se hace ningún cobro.</p>
 
           <div class="panel plan">
-            <p class="plan__precio">$129 <span>al mes</span></p>
-            <p>Se cobra a tu tarjeta cada mes, el mismo día en que te suscribiste. Te avisamos cinco días antes de cada cobro y cancelas desde tu biblioteca, sin penalización.</p>
-            <div id="plan-alta">
+            <div id="plan-proximamente">
+              <p class="plan__precio">Próximamente</p>
+              <p>Todavía no se puede contratar. La abrimos cuando los contratos y los compendios estén listos, y aquí vas a ver el precio y las condiciones antes de pagar.</p>
+              <a class="boton boton--ancho" data-correo-asunto="Avísame cuando abra la suscripción" data-avisar href="mailto:jonathan.lopez05@icloud.com">Avísame cuando abra</a>
+            </div>
+            <div id="plan-alta" hidden>
+              <p class="plan__precio">$129 <span>al mes</span></p>
+              <p>Se cobra a tu tarjeta cada mes, el mismo día en que te suscribiste. Te avisamos cinco días antes de cada cobro y cancelas desde tu biblioteca, sin penalización.</p>
               <label class="casilla casilla--fuerte"><input type="checkbox" id="acepto"> Acepto que se cobren $129 a mi tarjeta cada mes hasta que yo cancele.</label>
               <button class="boton boton--ancho" type="button" id="boton-suscribir" data-accion="suscribir" disabled>Marca la casilla para continuar</button>
             </div>
-            <div id="plan-activo">
+            <div id="plan-activo" hidden>
               <p><strong>Tu suscripción está activa.</strong></p>
               <a class="boton boton--ancho" href="#biblioteca">Ir a mi biblioteca</a>
             </div>
@@ -561,7 +565,7 @@
           <tbody>
             <tr><th scope="row">Te llevas</th><td>El archivo que elijas</td><td>Todos los contratos y compendios</td></tr>
             <tr><th scope="row">Si cambia la ley</th><td>Conservas la versión que compraste</td><td>Descargas la versión nueva</td></tr>
-            <tr><th scope="row">Cómo pagas</th><td>Una vez, con tarjeta, OXXO o SPEI</td><td>Cada mes, con tarjeta</td></tr>
+            <tr><th scope="row">Cómo pagas</th><td>Una vez, con tarjeta</td><td>Cada mes, con tarjeta</td></tr>
             <tr><th scope="row">Te conviene</th><td>Para un solo trámite</td><td>Si haces contratos seguido o litigas</td></tr>
           </tbody>
         </table>
@@ -643,11 +647,11 @@
           </ul>
           <p style="margin-bottom:12px">No se recaban datos personales sensibles. Los datos de tu tarjeta o cuenta bancaria los capta directamente el servicio de pagos; la tienda no los recibe ni los guarda.</p>
           <p style="margin-bottom:12px"><strong>Para qué se usan</strong></p>
-          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Estas finalidades son necesarias para la compra. No se usan tus datos para publicidad.</p>
+          <p style="margin-bottom:12px">Para cobrar, entregarte tus archivos, emitir tu factura, atender dudas, aclaraciones y reembolsos, y cumplir obligaciones fiscales. Estas finalidades son necesarias para la compra. Si nos escribes con "Avísame", usamos tu correo solo para decirte cuándo sale ese producto, y lo borramos cuando lo pidas. No se usan tus datos para publicidad.</p>
           <p style="margin-bottom:12px"><strong>Con quién se comparten</strong></p>
           <p style="margin-bottom:12px">Con los proveedores que hacen posible la venta (servicio de pagos, entrega de archivos, hospedaje y facturación) y con las autoridades cuando la ley lo exija. No se venden.</p>
           <p style="margin-bottom:12px"><strong>Tu navegador</strong></p>
-          <p style="margin-bottom:12px">El carrito, los favoritos y las compras de prueba se guardan en tu propio navegador y puedes borrarlos cuando quieras. La página carga tipografías de Google Fonts y está alojada con un tercero; ambos pueden recibir datos técnicos como tu dirección IP.</p>
+          <p style="margin-bottom:12px">Tus favoritos se guardan en tu propio navegador y puedes borrarlos cuando quieras. La página carga tipografías de Google Fonts y está alojada con un tercero; ambos pueden recibir datos técnicos como tu dirección IP.</p>
           <p style="margin-bottom:12px"><strong>Derechos ARCO y límites al uso</strong></p>
           <p style="margin-bottom:12px">Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, revocar tu consentimiento o pedir que se limite su uso o divulgación. Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> con tu nombre, un medio para responderte, un documento que acredite tu identidad (o la representación), qué datos son y qué pides. La respuesta se te da en un máximo de 20 días hábiles y, si procede, se cumple en los 15 días hábiles siguientes. Es gratuito, salvo gastos de envío o reproducción. Si consideras que no se respetó tu derecho, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
           <p style="margin-bottom:12px"><strong>Cambios a este aviso</strong></p>
@@ -658,11 +662,11 @@
           <p style="margin-bottom:12px"><strong>Qué se vende</strong></p>
           <p style="margin-bottom:12px">Archivos digitales: ebooks, modelos de contratos y compilaciones de leyes. No se envía nada físico. Los precios están en pesos mexicanos e incluyen los impuestos que correspondan.</p>
           <p style="margin-bottom:12px"><strong>Entrega</strong></p>
-          <p style="margin-bottom:12px">La descarga se habilita cuando se confirma el pago. Los productos marcados "En preparación" no se venden todavía.</p>
+          <p style="margin-bottom:12px">El cobro y la entrega se hacen en Payhip. La descarga se habilita cuando se confirma el pago. Los productos marcados "Próximamente" no se venden todavía.</p>
           <p style="margin-bottom:12px"><strong>Licencia de uso</strong></p>
           <p style="margin-bottom:12px">La compra te da una licencia personal, no exclusiva e intransferible. Puedes leer e imprimir tus archivos para tu uso. Los modelos de contrato puedes llenarlos, adaptarlos y firmarlos en tus propios asuntos. No puedes revender, compartir ni publicar los archivos.</p>
           <p style="margin-bottom:12px"><strong>Suscripción</strong></p>
-          <p style="margin-bottom:12px">Cuesta $129 al mes, da acceso a los contratos y compendios, y se renueva cada mes hasta que la canceles. La cancelas desde tu biblioteca, sin penalización, y ya no se hacen cobros posteriores.</p>
+          <p style="margin-bottom:12px">Todavía no está disponible. Cuando se abra, su precio, su duración y la forma de cancelarla se publicarán aquí antes del primer cobro.</p>
           <p style="margin-bottom:12px"><strong>Alcance del contenido</strong></p>
           <p style="margin-bottom:12px">El material es informativo y los contratos son modelos para casos comunes. Comprarlos no crea una relación de abogado y cliente ni sustituye la asesoría para tu caso. Los ebooks sobre Claude son independientes; no están afiliados ni respaldados por Anthropic.</p>
           <p style="margin-bottom:12px"><strong>Tus derechos</strong></p>
@@ -671,7 +675,7 @@
         <article id="legal-reembolsos">
           <h2 class="titulo-2 titulo-2--chico">Facturas y reembolsos</h2>
           <p style="margin-bottom:12px"><strong>Factura</strong></p>
-          <p style="margin-bottom:12px">Pídela al pagar, o por correo dentro del mismo mes de tu compra, con tus datos fiscales.</p>
+          <p style="margin-bottom:12px">Pídela por correo dentro del mismo mes de tu compra, con tus datos fiscales.</p>
           <p style="margin-bottom:12px"><strong>Cuándo se devuelve el dinero</strong></p>
           <ul style="padding-left:1.3em;margin-bottom:12px">
             <li>Se te cobró dos veces.</li>
@@ -680,7 +684,7 @@
           </ul>
           <p style="margin-bottom:12px">Además, se respetan los derechos que te da la Ley Federal de Protección al Consumidor, incluida la revocación dentro de los cinco días hábiles siguientes a la entrega cuando resulte aplicable (artículo 56).</p>
           <p style="margin-bottom:12px"><strong>Cómo pedirlo</strong></p>
-          <p style="margin-bottom:12px">Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> con el correo de tu compra, la fecha y el motivo. El reembolso se hace por el mismo medio de pago; si fue en efectivo, se acuerda contigo por dónde devolverlo.</p>
+          <p style="margin-bottom:12px">Escribe a <a href="mailto:jonathan.lopez05@icloud.com">jonathan.lopez05@icloud.com</a> con el correo de tu compra, la fecha y el motivo. El reembolso se hace por el mismo medio de pago.</p>
         </article>
       </div>
     </section>
@@ -707,7 +711,7 @@
       </nav>
       <div>
         <p class="pie__titulo">Contacto</p>
-        <p>jonathan.lopez05@icloud.com<br>Por correo<br>La Paz, Estado de México</p>
+        <p>jonathan.lopez05@icloud.com<br>La Paz, Estado de México</p>
       </div>
     </div>
     <p class="contenedor pie__nota">Los contratos son modelos informativos y no sustituyen la asesoría de un abogado. Precios en pesos mexicanos. Claude es una marca de Anthropic; los ebooks sobre Claude son independientes y no oficiales.</p>
