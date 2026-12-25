@@ -21,7 +21,7 @@ const estado = cargarEstado();
 const filtros = filtrosIniciales();
 
 function filtrosIniciales() {
-  return { texto: '', orden: 'recomendados', maximo: 300, mexico: false, cdmx: false, word: false, hoy: false };
+  return { texto: '', orden: 'recomendados', maximo: 300, mexico: false, entidades: false, word: false, hoy: false };
 }
 
 // Lee lo guardado en el navegador y descarta lo que ya no exista
@@ -100,10 +100,10 @@ function avisar(mensaje) {
   temporizador = setTimeout(() => caja.classList.remove('notificacion--visible'), 4000);
 }
 
-// Descripción corta: "Contrato, CDMX" o "Ebook en PDF"
+// Descripción corta: "Contrato, CDMX y Edomex" o "Ebook en PDF"
 function tipoDe(producto) {
   if (!producto.aplica) return `${producto.tipo} en ${producto.formato}`;
-  return `${producto.tipo}, ${producto.aplica === 'Ciudad de México' ? 'CDMX' : 'todo México'}`;
+  return `${producto.tipo}, ${producto.aplica === DOS_ENTIDADES ? 'CDMX y Edomex' : 'todo México'}`;
 }
 
 const precioDe = (producto) => (producto.enPreparacion ? 'Próximamente' : formatoPeso(producto.precio));
@@ -279,6 +279,17 @@ function crearMuestra(producto) {
   return mesa;
 }
 
+/* Los contratos también enseñan cuatro páginas del ejemplo lleno */
+function crearInterior(producto) {
+  const foto = crear('img', 'interior');
+  Object.assign(foto, {
+    src: `images/dentro/${producto.id}.webp`,
+    alt: `Cuatro páginas de "${producto.titulo}", llenas con datos inventados`,
+    width: 1200, height: 1600, loading: 'lazy',
+  });
+  return foto;
+}
+
 function detallesDe(producto) {
   const unidades = { Ebook: 'capítulos', Compendio: 'leyes' };
   const unidad = unidades[producto.tipo];
@@ -347,7 +358,7 @@ function pintarProducto(id) {
   $('span', favorito).textContent = esFavorito ? 'En tus favoritos' : 'Guardar en favoritos';
 
   mostrar($('#producto-comprado'), CARRITO_ACTIVO && estado.compras.some((c) => c.id === id && c.confirmado));
-  mostrar($('#producto-en-suscripcion'), producto.tipo !== 'Ebook' && !producto.enPreparacion);
+  mostrar($('#producto-en-suscripcion'), CARRITO_ACTIVO && producto.tipo !== 'Ebook' && !producto.enPreparacion);
 
   $('#producto-detalles').replaceChildren(...detallesDe(producto).map(([nombre, valor]) => {
     const renglon = crear('div', 'datos__renglon');
@@ -359,15 +370,19 @@ function pintarProducto(id) {
   if (productoEnPantalla === id) return;
   productoEnPantalla = id;
 
-  $('#producto-muestra').replaceChildren(crearMuestra(producto));
-
   const esContrato = categoria === 'contratos';
+  const hoja = crear('div');
+  hoja.append(crearMuestra(producto));
+  $('#producto-muestra').replaceChildren(hoja, ...(esContrato ? [crearInterior(producto)] : []));
+  $('#producto-muestra').classList.toggle('muestra--doble', esContrato);
+
   mostrar($('#producto-contrato'), esContrato);
   if (esContrato) {
     $('#producto-partes').replaceChildren(...lineas(producto.partes));
     mostrar($('#producto-base'), Boolean(producto.articulos));
     $('#producto-ley').textContent = producto.ley;
     $('#producto-articulos').replaceChildren(...lineas(producto.articulos || []));
+    $('#producto-archivos').replaceChildren(...lineas(producto.archivos || ARCHIVOS_CONTRATO));
   }
 
   const parecidos = PRODUCTOS.filter((otro) => otro.id !== id && otro.categorias.some((c) => producto.categorias.includes(c)));
@@ -378,9 +393,9 @@ function filtrar(categoria) {
   const palabras = sinAcentos(filtros.texto.trim()).split(/\s+/).filter(Boolean);
   const lista = enCategoria(categoria).filter((p) => {
     const texto = sinAcentos([p.titulo, p.tipo, p.descripcion, p.aplica || '', p.ley || '', ...p.partes.flat()].join(' '));
-    const porLugar = !(filtros.mexico || filtros.cdmx)
+    const porLugar = !(filtros.mexico || filtros.entidades)
       || (filtros.mexico && p.aplica === 'Todo México')
-      || (filtros.cdmx && p.aplica === 'Ciudad de México');
+      || (filtros.entidades && p.aplica === DOS_ENTIDADES);
     return palabras.every((palabra) => texto.includes(palabra))
       && p.precio <= filtros.maximo
       && porLugar
@@ -655,7 +670,7 @@ function quitarFiltros() {
   $('#busqueda').value = '';
   $('#filtro-precio').value = filtros.maximo;
   $('#orden').value = filtros.orden;
-  ['mexico', 'cdmx', 'word', 'hoy'].forEach((nombre) => { $(`#filtro-${nombre}`).checked = false; });
+  ['mexico', 'entidades', 'word', 'hoy'].forEach((nombre) => { $(`#filtro-${nombre}`).checked = false; });
 }
 
 const ACCIONES = {
@@ -795,7 +810,7 @@ $('#orden').addEventListener('change', (evento) => {
   filtros.orden = evento.target.value;
   pintar();
 });
-['mexico', 'cdmx', 'word', 'hoy'].forEach((nombre) => {
+['mexico', 'entidades', 'word', 'hoy'].forEach((nombre) => {
   $(`#filtro-${nombre}`).addEventListener('change', (evento) => {
     filtros[nombre] = evento.target.checked;
     pintar();

@@ -1070,6 +1070,25 @@ aside.panel {
   font-size: 18px;
 }
 
+/* En los contratos, junto a la hoja van cuatro páginas del ejemplo lleno */
+.interior {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.muestra--doble {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 901px) {
+  .muestra--doble {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
 /* Hoja de muestra sobre la mesa */
 .mesa {
   padding: clamp(26px, 5vw, 64px) 16px;
@@ -1156,7 +1175,7 @@ aside.panel {
 }
 
 .hoja .hoja__clausula {
-  min-height: 9.8em;
+  min-height: 4.9em;
   margin-top: 20px;
 }
 

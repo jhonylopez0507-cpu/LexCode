@@ -97,9 +97,9 @@
     trabajo: { alto: 23.4, grueso: 3.7, color: '#1f3f30' },
     civil: { alto: 24, grueso: 4.4, color: '#1c2540' },
   };
-  const CARPETA = { alto: 21.6, grueso: 1.25, color: '#cda56a', carpeta: true };
+  const CONTRATO = { alto: 21.4, grueso: 1.45, color: '#14213d' }; // portadocumentos de piel azul
 
-  // El orden en el librero. Entre libro y libro va un expediente
+  // El orden en el librero. Entre libro y libro va un contrato
   const ORDEN = ['claude', 'renta', 'abogados', 'servicios', 'primera', 'nda', 'digital', 'web', 'freelance', 'auto', 'trabajo', 'privacidad', 'civil'];
 
   const ABIERTO = 17; // grados del tomo que está de frente (de lomo son 90)
@@ -109,8 +109,8 @@
   const productoEn = (numero) => porId.get(ORDEN[enVuelta(numero)]);
 
   function crearTomo(id, lugar) {
-    const medidas = TOMOS[id] || CARPETA;
-    const elemento = crear('div', `tomo${medidas.carpeta ? ' tomo--carpeta' : ''}`);
+    const medidas = TOMOS[id] || CONTRATO;
+    const elemento = crear('div', 'tomo');
     elemento.style.setProperty('--color', medidas.color);
 
     const cara = (clase, imagen) => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Del Clic a la Firma | Ebooks de derecho, web e inteligencia artificial</title>
   <link rel="icon" href="favicon.ico" sizes="any">
-  <meta name="description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, en español y para México. Próximamente, contratos y compendios de leyes.">
+  <meta name="description" content="Ebooks de inteligencia artificial, derecho y desarrollo web, y contratos listos para llenar, en español y para México.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Courier+Prime:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
@@ -105,7 +105,7 @@
         <div class="contenedor portada__contenido">
           <div class="portada__texto">
             <h1 class="portada__titulo" data-sube>Papeles en regla,<br><em>páginas en línea.</em></h1>
-            <p class="portada__parrafo" data-aparece>Ebooks de inteligencia artificial, derecho y desarrollo web. Muy pronto, contratos listos para llenar y compendios de leyes mexicanas.</p>
+            <p class="portada__parrafo" data-aparece>Ebooks de inteligencia artificial, derecho y desarrollo web, y contratos listos para llenar. Muy pronto, compendios de leyes mexicanas.</p>
             <div class="botones" data-aparece>
               <a class="boton" href="#categoria-ebooks">Ver los ebooks</a>
               <a class="boton boton--borde boton--claro" href="#tienda">Toda la tienda</a>
@@ -119,7 +119,7 @@
           <li class="ventajas__item"><svg class="icono"><use href="#i-baja"/></svg><p><strong>Descarga al momento</strong><br>Con tarjeta, en cuanto pagas</p></li>
           <li class="ventajas__item"><svg class="icono"><use href="#i-pago"/></svg><p><strong>Pago seguro</strong><br>Con tarjeta</p></li>
           <li class="ventajas__item"><svg class="icono"><use href="#i-ley"/></svg><p><strong>Pensado para México</strong><br>En español y con ejemplos de aquí</p></li>
-          <li class="ventajas__item"><svg class="icono"><use href="#i-hoja"/></svg><p><strong>En PDF</strong><br>Para celular o computadora</p></li>
+          <li class="ventajas__item"><svg class="icono"><use href="#i-hoja"/></svg><p><strong>En PDF y Word</strong><br>Para celular o computadora</p></li>
         </ul>
       </div>
 
@@ -135,13 +135,13 @@
         <div class="rejilla rejilla--cinco" id="inicio-destacados" data-escalera></div>
       </div>
 
-      <!-- Panel oscuro: el título se queda fijo y los expedientes pasan a distinta velocidad -->
+      <!-- Panel oscuro: el título se queda fijo y los contratos pasan a distinta velocidad -->
       <div class="noche" id="noche">
         <div class="contenedor noche__rejilla">
           <div class="noche__texto">
-            <p class="noche__aviso">Próximamente</p>
+            <p class="noche__aviso">Ya a la venta</p>
             <h2 class="titulo-1" data-sube>Seis documentos<br><em>para no firmar a&nbsp;ciegas</em></h2>
-            <p data-aparece>Cinco contratos y un aviso de privacidad, en Word para llenarlos y en PDF para leerlos. Los estamos revisando contra la ley vigente antes de ponerlos a la venta.</p>
+            <p data-aparece>Cinco contratos y un aviso de privacidad, en Word para llenarlos y en PDF para imprimirlos. Cada uno trae un ejemplo lleno y la ley en que se basa.</p>
             <a class="boton boton--crema" href="#categoria-contratos" data-aparece>Ver los contratos</a>
           </div>
           <div class="noche__columnas" id="noche-columnas"></div>
@@ -210,10 +210,18 @@
           </details>
           <details class="preguntas__item">
             <summary>¿Esto sustituye a un abogado?</summary>
-            <p>No. Los ebooks enseñan un método y dan información general. Si ya hay un conflicto o hay mucho dinero de por medio, consulta a un abogado antes de firmar.</p>
+            <p>No. Los ebooks dan información general y los contratos son modelos para casos comunes. Si ya hay un conflicto o hay mucho dinero de por medio, consulta a un abogado antes de firmar.</p>
           </details>
           <details class="preguntas__item">
-            <summary>¿Cuándo salen los contratos y los compendios?</summary>
+            <summary>¿Los contratos sirven en mi estado?</summary>
+            <p>El convenio de confidencialidad y el aviso de privacidad sirven en todo México. Los demás traen una versión para la Ciudad de México y otra para el Estado de México. Poco a poco vamos a agregar más estados.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Necesito tener Word?</summary>
+            <p>No. Los contratos se llenan gratis en Word en línea, con una cuenta de Microsoft. También viene una versión en PDF con renglones en blanco, para imprimirla y llenarla a mano.</p>
+          </details>
+          <details class="preguntas__item">
+            <summary>¿Cuándo salen los compendios?</summary>
             <p>En cuanto cada uno quede revisado contra la ley vigente. Toca "Avísame" en el que te interese y te escribimos cuando esté listo.</p>
           </details>
           <details class="preguntas__item">
@@ -256,7 +264,7 @@
             <fieldset class="filtros__grupo">
               <legend class="titulo-3">Dónde aplica</legend>
               <label class="casilla"><input type="checkbox" id="filtro-mexico"> Todo México</label>
-              <label class="casilla"><input type="checkbox" id="filtro-cdmx"> Ciudad de México</label>
+              <label class="casilla"><input type="checkbox" id="filtro-entidades"> CDMX y Estado de México</label>
             </fieldset>
 
             <fieldset class="filtros__grupo">
@@ -347,11 +355,7 @@
             </div>
             <div>
               <h2 class="titulo-2">Qué descargas</h2>
-              <ul class="lista-lineas">
-                <li><strong>Word.</strong> El documento, con los campos por llenar marcados.</li>
-                <li><strong>PDF.</strong> El mismo texto, para leerlo o mandarlo a revisar.</li>
-                <li><strong>Guía.</strong> Qué poner en cada campo, con un ejemplo ya lleno.</li>
-              </ul>
+              <ul class="lista-lineas" id="producto-archivos"></ul>
             </div>
           </div>
         </div>
@@ -550,7 +554,7 @@
         <div>
           <h1 class="titulo-1" tabindex="-1" data-sube>Un abogado <em>que también programa</em></h1>
           <p class="entrada">En español, la palabra código sirve para dos cosas: el que se cita en un juzgado y el que se escribe en una computadora. Esta librería junta los dos.</p>
-          <p class="entrada">Aquí encuentras libros para trabajar mejor con inteligencia artificial y, muy pronto, contratos que se entienden y leyes que se pueden consultar.</p>
+          <p class="entrada">Aquí encuentras libros para trabajar mejor con inteligencia artificial y contratos que se entienden. Muy pronto, también leyes que se pueden consultar.</p>
           <a class="boton boton--borde" href="#autor">Conoce al autor</a>
         </div>
       </div>
@@ -565,7 +569,7 @@
         <ul class="contenedor cifras__lista" data-escalera>
           <li><strong>60</strong>lecciones en el primer ebook</li>
           <li><strong>66</strong>prompts listos para copiar</li>
-          <li><strong>6</strong>contratos y avisos en camino</li>
+          <li><strong>6</strong>contratos y avisos listos para llenar</li>
           <li><strong>9</strong>leyes y códigos en camino</li>
         </ul>
       </div>
@@ -587,7 +591,7 @@
           <div class="panel plan">
             <div id="plan-proximamente">
               <p class="plan__precio">Próximamente</p>
-              <p>Todavía no se puede contratar. La abrimos cuando los contratos y los compendios estén listos, y aquí vas a ver el precio y las condiciones antes de pagar.</p>
+              <p>Todavía no se puede contratar. La abrimos cuando los compendios estén listos, y aquí vas a ver el precio y las condiciones antes de pagar.</p>
               <a class="boton boton--ancho" data-correo-asunto="Avísame cuando abra la suscripción" data-avisar href="mailto:jonathan.lopez05@icloud.com">Avísame cuando abra</a>
             </div>
             <div id="plan-alta" hidden>
@@ -810,14 +814,15 @@
     <div class="mesa">
       <article class="hoja" aria-label="Muestra del contrato de arrendamiento">
         <h3 class="hoja__titulo">Contrato de arrendamiento</h3>
-        <p class="hoja__folio"><span>Casa habitación, CDMX</span><strong>Nº 0248</strong></p>
+        <p class="hoja__folio"><span>Casa habitación, CDMX</span><strong>Núm. 001</strong></p>
         <div class="hoja__partes">
-          <p>Arrendador<br><b>Rosa Méndez</b></p>
-          <p>Arrendatario<br><b>Luis Rangel</b></p>
+          <p>El Arrendador<br><b>Carmen Fernández</b></p>
+          <p>El Arrendatario<br><b>Alejandro Hernández</b></p>
           <label class="hoja__renta">Renta mensual (cámbiala)<span><span aria-hidden="true">$</span><input class="hoja__monto" type="text" inputmode="numeric" autocomplete="off" value="12,500"></span></label>
         </div>
-        <p class="hoja__clausula"><strong>SEGUNDA. Renta.</strong> El arrendatario pagará al arrendador <mark class="hoja__cifra"></mark> (<mark class="hoja__letra"></mark>) el día 5 de cada mes. La renta podrá aumentar una vez al año, sin rebasar la inflación que reporte el Banco de México.</p>
-        <div class="hoja__firmas"><p>El arrendador</p><p>El arrendatario</p></div>
+        <p class="hoja__clausula"><strong>Renta mensual.</strong> <mark class="hoja__cifra"></mark> (<mark class="hoja__letra"></mark>).</p>
+        <p><strong>TERCERA. Aumento.</strong> La renta solo puede aumentar una vez al año, al cumplirse cada doce meses de contrato. El aumento no será mayor a la inflación del año anterior.</p>
+        <div class="hoja__firmas"><p>El Arrendador</p><p>El Arrendatario</p></div>
       </article>
     </div>
   </template>
@@ -833,13 +838,13 @@
     <div class="mesa">
       <article class="hoja" aria-label="Muestra del contrato de página web">
         <h3 class="hoja__titulo">Contrato de desarrollo de página web</h3>
-        <p><strong>SEGUNDA. Precio.</strong> El cliente pagará <mark>$18,000.00</mark> (<mark>dieciocho mil pesos 00/100 M.N.</mark>): <mark>50%</mark> al firmar y el resto contra entrega.</p>
-        <p><strong>TERCERA. Cambios.</strong> El precio incluye <mark>2</mark> rondas de cambios. Los siguientes se cotizan aparte y por escrito.</p>
-        <p data-codigo="cliente"><strong>QUINTA. Derechos de autor.</strong> Con el pago total, el desarrollador cede al cliente los derechos patrimoniales sobre el código de la página, <mark>sin límite de tiempo</mark>. El desarrollador conserva el derecho a que se le reconozca como autor.</p>
-        <p data-codigo="programador" hidden><strong>QUINTA. Derechos de autor.</strong> El código es del desarrollador. Con el pago total, otorga al cliente una licencia de uso no exclusiva por <mark>5 años</mark>, renovable, para operar la página en su negocio.</p>
+        <p><strong>Carátula.</strong> Precio total: <mark>$18,000.00 (dieciocho mil pesos 00/100 M.N.)</mark>, <mark>más IVA</mark>. Rondas de cambios: <mark>2</mark>.</p>
+        <p><strong>TERCERA. Cambios y aceptación.</strong> El precio incluye las rondas de cambios de la carátula. Una ronda es una sola lista de ajustes dentro del alcance del Anexo A.</p>
+        <p data-codigo="cliente"><strong>QUINTA. Opción A.</strong> La página es una obra por encargo y remunerada, en términos del artículo 83 de la Ley Federal del Derecho de Autor. Los derechos patrimoniales sobre el código, el diseño y los demás materiales que el Desarrollador cree para este proyecto corresponden al Cliente, en exclusiva y para todo el mundo, a partir del pago total.</p>
+        <p data-codigo="programador" hidden><strong>QUINTA. Opción B.</strong> Como pacto en contrario al artículo 83 de la Ley Federal del Derecho de Autor, los derechos patrimoniales sobre el código, el diseño y los demás materiales que el Desarrollador cree para este proyecto le corresponden a él en todo momento.</p>
       </article>
     </div>
-    <p class="hoja__nota">Tu archivo trae las dos versiones de la cláusula QUINTA. Lo marcado en amarillo es lo que tú llenas.</p>
+    <p class="hoja__nota">Tu archivo trae las dos opciones y ustedes marcan una. Lo que va en amarillo es lo que tú llenas.</p>
   </template>
 
   <script src="js/datos.js" defer></script>

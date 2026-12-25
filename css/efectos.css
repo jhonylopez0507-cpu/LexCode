@@ -266,20 +266,6 @@
   );
 }
 
-/* Los expedientes traen una pestaña arriba: el resto empieza más abajo */
-.tomo--carpeta .tomo__frente {
-  background: none;
-}
-
-.tomo--carpeta .tomo__frente::after {
-  top: 7%;
-}
-
-.tomo--carpeta .tomo__atras,
-.tomo--carpeta .tomo__lomo {
-  height: calc(var(--alto) * 0.93);
-}
-
 /* Datos del libro que está de frente */
 .librero__ficha {
   position: absolute;

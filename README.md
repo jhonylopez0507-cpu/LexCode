@@ -2,17 +2,17 @@
 
 ## Descripción del proyecto
 
-Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y prepara contratos listos para llenar, compendios de leyes y una suscripción.
+Del Clic a la Firma es una librería en línea de derecho, desarrollo web e inteligencia artificial, hecha en México. Vende ebooks en PDF y contratos en Word listos para llenar, y prepara compendios de leyes y una suscripción.
 
-Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Compruébalo. Fírmalo.", "Tu primera página web" y "Lo legal del freelance web". El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
+Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Compruébalo. Fírmalo.", "Tu primera página web" y "Lo legal del freelance web". También seis documentos: contratos de página web, de arrendamiento, de servicios profesionales y de compraventa de auto, para la Ciudad de México y el Estado de México, y un convenio de confidencialidad y un aviso de privacidad para todo México. El cobro y la entrega se hacen en Payhip, con Mercado Pago. Lo demás aparece como "Próximamente".
 
 ## Qué encontrarás aquí
 
 - Inicio con un librero en 3D: los lomos van en fila y el libro de enfrente voltea para enseñar su portada. Se mueve solo, con flechas, con el teclado o con el dedo.
-- Títulos que suben, portadas que se inclinan y un panel de expedientes que avanza a distinta velocidad.
+- Títulos que suben, portadas que se inclinan y un panel de contratos que avanza a distinta velocidad.
 - Categorías, productos destacados y una muestra de contrato que se llena sola.
 - Tienda con búsqueda, filtros por precio, lugar y tipo de archivo, y cuatro formas de ordenar.
-- Página de cada producto, con su índice o sus cláusulas de muestra.
+- Página de cada producto, con su índice o sus cláusulas de muestra. Los contratos también enseñan cuatro páginas por dentro, la ley en que se basan y lo que se descarga.
 - Botón "Comprar ahora" que lleva al pago seguro con tarjeta en Payhip.
 - Botón "Avísame" en lo que todavía no sale: abre un correo ya escrito.
 - Favoritos, página del autor, nosotros y avisos legales.
@@ -26,6 +26,7 @@ Ya están a la venta cuatro ebooks: "Imagínalo. Dilo. Y se hace.", "Pídelo. Co
 ├── js/app.js           Estado, pantallas, acciones y eventos
 ├── js/efectos.js       Librero giratorio y movimiento
 ├── images/             Fotos y portadas
+├── images/dentro/      Páginas de muestra de cada contrato
 ├── images/librero/     Portadas y lomos para el librero
 └── screenshots/        Capturas para este documento
 ```
@@ -67,7 +68,7 @@ Primero se diseñaron las pantallas y después se programaron en HTML, CSS y Jav
 2. En `js/datos.js`, busca el producto y borra la línea `enPreparacion: true,`.
 3. En su lugar escribe `enlacePago: 'https://payhip.com/b/XXXXX',` con tu enlace.
 
-**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`).
+**Cambiar una portada:** guárdala en `images/portadas/` con el mismo nombre que el `id` del producto, en formato `.webp`. Para el librero hacen falta dos imágenes más en `images/librero/`: la portada (`id.webp`) y el lomo (`id-lomo.webp`). Los contratos llevan una más, con sus páginas por dentro, en `images/dentro/`.
 
 **Quitar el movimiento:** borra en `index.html` la línea de `js/efectos.js`. La tienda funciona igual.
 

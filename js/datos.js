@@ -17,6 +17,23 @@ const PRECIO_SUSCRIPCION = 129;
 // Con "false" quedan ocultos; con "true" vuelven a aparecer.
 const CARRITO_ACTIVO = false;
 
+// Lugar donde aplican los contratos que cambian según la entidad
+const DOS_ENTIDADES = "CDMX y Estado de México";
+
+// Lo que descarga quien compra un contrato
+const ARCHIVOS_CONTRATO = [
+  [
+    "Word.",
+    "El documento, con lo que tú llenas marcado en amarillo. Si no tienes Word, se llena gratis en Word en línea.",
+  ],
+  [
+    "PDF para imprimir.",
+    "El mismo documento con renglones en blanco, para llenarlo a mano.",
+  ],
+  ["Ejemplo lleno.", "Con datos inventados, para que veas cómo queda."],
+  ["Guía.", "Qué poner en cada campo, qué revisar antes de firmar y la ley."],
+];
+
 const CATEGORIAS = {
   todo: { titulo: "Toda la tienda", intro: "" },
   ebooks: {
@@ -27,7 +44,7 @@ const CATEGORIAS = {
   contratos: {
     titulo: "Contratos",
     intro:
-      "Próximamente. En Word para llenarlos y en PDF para leerlos, con la ley en que se basan y el lugar donde aplican.",
+      "En Word para llenarlos y en PDF para imprimirlos, con un ejemplo lleno, la ley en que se basan y el lugar donde aplican.",
   },
   compendios: {
     titulo: "Compendios de leyes",
@@ -148,40 +165,46 @@ const PRODUCTOS = [
     categorias: ["contratos", "desarrollo"],
     titulo: "Desarrollo de página web",
     precio: 199,
-    enPreparacion: true,
-    aplica: "Todo México",
+    enlacePago: "https://payhip.com/b/LHtEe", // venta real en Payhip
+    aplica: DOS_ENTIDADES,
     formato: "Word y PDF",
-    ley: "Ley Federal del Derecho de Autor",
+    edicion: "Diciembre de 2026",
+    contiene: "Contrato para cada entidad, dos anexos, ejemplo lleno y guía",
+    ley: "Ley Federal del Derecho de Autor y el código civil de cada entidad",
     descripcion:
-      "Para cobrar anticipo, poner un límite a los cambios y dejar por escrito de quién es el código.",
+      "Para quien hace páginas web y para quien las encarga. Deja por escrito qué se entrega, cuánto se paga, cuántos cambios incluye el precio y de quién es el código.",
     partes: [
       [
-        "PRIMERA. Entregables",
+        "PRIMERA. Entregables y plazo",
         "Páginas, secciones y funciones, en una lista que firman los dos.",
       ],
       [
-        "SEGUNDA. Precio",
-        "Cuánto se paga, en qué fechas y qué pasa si un pago se atrasa.",
+        "SEGUNDA. Precio y pago",
+        "Anticipo al firmar, saldo al aceptar la página y qué pasa si un pago se atrasa.",
       ],
       [
-        "TERCERA. Cambios",
+        "TERCERA. Cambios y aceptación",
         "Cuántas rondas entran en el precio y cómo se cobra lo demás.",
       ],
       [
-        "CUARTA. Contenido",
+        "CUARTA. Contenido del Cliente",
         "El cliente entrega textos, fotos y logotipo, y responde por tener permiso de usarlos.",
       ],
       [
         "QUINTA. Derechos de autor",
-        "Quién se queda con el código y desde cuándo.",
+        "Quién se queda con el código y desde cuándo. Eligen una de dos opciones.",
       ],
       [
         "SEXTA. Dominio y hospedaje",
-        "A nombre de quién quedan y quién paga la renovación.",
+        "Quedan a nombre del cliente, que paga las renovaciones.",
       ],
       [
         "SÉPTIMA. Terminación",
         "Qué se paga y qué se entrega si el proyecto se cancela.",
+      ],
+      [
+        "Y ocho cláusulas más",
+        "Garantía, confidencialidad, datos personales, responsabilidad y las demás.",
       ],
     ],
     articulos: [
@@ -205,38 +228,62 @@ const PRODUCTOS = [
     categorias: ["contratos"],
     titulo: "Arrendamiento de casa habitación",
     precio: 149,
-    enPreparacion: true,
-    aplica: "Ciudad de México",
+    enlacePago: "https://payhip.com/b/FtkIP", // venta real en Payhip
+    aplica: DOS_ENTIDADES,
     formato: "Word y PDF",
-    ley: "Código Civil de la CDMX",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "Contrato para cada entidad, inventario, acta de entrega, recibos, ejemplo lleno y guía",
+    ley: "Código civil de cada entidad y Ley de Rentas de la CDMX",
     descripcion:
-      "Renta, depósito e inventario claros desde el primer día, con el aumento que permite la ley en la capital.",
+      "Para rentar una casa o un departamento con reglas claras sobre la renta, el aumento, el depósito y las reparaciones. La versión de la Ciudad de México ya sigue la nueva Ley de Rentas, publicada el 21 de diciembre de 2026.",
     partes: [
       [
-        "PRIMERA. Inmueble",
+        "PRIMERA. Inmueble y uso",
         "Qué se renta, en qué estado se entrega y con qué inventario.",
       ],
       ["SEGUNDA. Renta", "Cuánto se paga, qué día y a qué cuenta."],
-      ["TERCERA. Aumento", "Una vez al año y sin rebasar la inflación."],
-      ["CUARTA. Depósito", "Cuánto se deja, qué cubre y cuándo se devuelve."],
-      ["QUINTA. Plazo", "Un año como mínimo, obligatorio para los dos."],
+      [
+        "TERCERA. Aumento",
+        "Una vez al año: sin rebasar la inflación en la CDMX y hasta 10 % en el Estado de México.",
+      ],
+      [
+        "CUARTA. Depósito y garantía",
+        "Cuánto se deja, qué cubre y cuándo se devuelve.",
+      ],
+      [
+        "QUINTA. Plazo",
+        "Un año como mínimo en la CDMX y tres como máximo en el Estado de México.",
+      ],
       [
         "SEXTA. Servicios y reparaciones",
         "Quién paga luz, agua, mantenimiento y descomposturas.",
       ],
       [
         "SÉPTIMA. Registro",
-        "El arrendador registra el contrato ante el Gobierno de la ciudad.",
+        "En la CDMX lo hace el arrendador. En el Estado de México no hace falta.",
+      ],
+      [
+        "Y nueve cláusulas más",
+        "Obligado solidario, venta del inmueble, salida antes de tiempo, entrega final y las demás.",
       ],
     ],
     articulos: [
       [
-        "Art. 2448-D",
-        "El aumento anual no puede rebasar la inflación del año anterior. Vigente desde el 29 de agosto de 2024.",
+        "Art. 2448 D, CDMX",
+        "El aumento anual no puede rebasar la inflación del año anterior.",
       ],
       [
-        "Art. 2448-F",
-        "El arrendador debe registrar el contrato en el registro digital de la ciudad.",
+        "Art. 2448 F, CDMX",
+        "El arrendador registra el contrato en el registro digital de la ciudad.",
+      ],
+      [
+        "Art. 7.672, Estado de México",
+        "La renta de una vivienda se pacta por tres años como máximo.",
+      ],
+      [
+        "Art. 7.698, Estado de México",
+        "Al renovar, la renta no puede subir más de diez por ciento.",
       ],
     ],
   },
@@ -246,15 +293,17 @@ const PRODUCTOS = [
     categorias: ["contratos"],
     titulo: "Prestación de servicios profesionales",
     precio: 149,
-    enPreparacion: true,
-    aplica: "Ciudad de México",
+    enlacePago: "https://payhip.com/b/SO5rN", // venta real en Payhip
+    aplica: DOS_ENTIDADES,
     formato: "Word y PDF",
-    ley: "Código Civil de la CDMX",
+    edicion: "Diciembre de 2026",
+    contiene: "Contrato para cada entidad, dos anexos, ejemplo lleno y guía",
+    ley: "Código civil de cada entidad",
     descripcion:
-      "Para cobrar honorarios con alcance, plazos y una salida ordenada si la relación termina antes.",
+      "Para contadores, abogadas, arquitectos, diseñadoras, consultores y cualquier persona que trabaje por honorarios. Define qué incluye el servicio, cuándo se cobra y cómo se termina antes de tiempo.",
     muestra: [
       "CUARTA. Independencia.",
-      "El prestador realiza el servicio con sus propios medios y horario. Las partes reconocen que entre ellas no existe relación laboral.",
+      "El Prestador realiza el servicio con sus propios medios y horario. Las partes reconocen que entre ellas no existe relación laboral.",
     ],
     partes: [
       ["PRIMERA. Servicio", "Qué harás y qué no está incluido."],
@@ -262,6 +311,24 @@ const PRODUCTOS = [
       ["TERCERA. Plazo", "Fechas de inicio, avances y entrega final."],
       ["CUARTA. Independencia", "Cada quien trabaja por su cuenta."],
       ["QUINTA. Terminación", "Cómo se cierra antes de tiempo y qué se paga."],
+      [
+        "Y siete cláusulas más",
+        "Derechos sobre lo entregado, confidencialidad, datos personales, responsabilidad y las demás.",
+      ],
+    ],
+    articulos: [
+      [
+        "Arts. 2606, CDMX, y 7.825, Estado de México",
+        "Los honorarios se pactan libremente entre las partes.",
+      ],
+      [
+        "Arts. 2614, CDMX, y 7.833, Estado de México",
+        "Quien no pueda seguir con el servicio avisa a tiempo o responde de los daños.",
+      ],
+      [
+        "Arts. 2615, CDMX, y 7.834, Estado de México",
+        "Quien presta el servicio responde por negligencia, impericia o dolo.",
+      ],
     ],
   },
   {
@@ -270,15 +337,17 @@ const PRODUCTOS = [
     categorias: ["contratos"],
     titulo: "Convenio de confidencialidad",
     precio: 99,
-    enPreparacion: true,
+    enlacePago: "https://payhip.com/b/omxFO", // venta real en Payhip
     aplica: "Todo México",
     formato: "Word y PDF",
+    edicion: "Diciembre de 2026",
+    contiene: "Convenio, tres anexos, ejemplo lleno y guía",
     ley: "Ley Federal de Protección a la Propiedad Industrial",
     descripcion:
-      "Para enseñar una idea, una lista de clientes o tu código antes de cerrar trato.",
+      "Para enseñar una idea, una receta, una lista de clientes o tu código antes de cerrar un trato. Dice qué es confidencial, para qué puede usarse, cuánto dura el secreto y qué pasa si alguien lo rompe.",
     muestra: [
       "SEGUNDA. Uso permitido.",
-      "Quien recibe la información solo podrá usarla para evaluar el proyecto descrito en este convenio y la guardará en secreto durante 2 años.",
+      "Quien recibe la información solo podrá usarla para evaluar el proyecto descrito en este convenio y la guardará en secreto durante el plazo de la carátula.",
     ],
     partes: [
       [
@@ -289,23 +358,44 @@ const PRODUCTOS = [
       ["TERCERA. Excepciones", "Lo que ya era público o pide una autoridad."],
       ["CUARTA. Duración", "Cuánto tiempo hay que guardar el secreto."],
       ["QUINTA. Incumplimiento", "Qué pasa si alguien la comparte."],
+      [
+        "Y cuatro cláusulas más",
+        "De quién es la información, datos personales, avisos y tribunales.",
+      ],
+    ],
+    articulos: [
+      [
+        "Art. 163",
+        "Es secreto industrial la información con valor por ser confidencial y que su dueño cuida con medidas para mantenerla así.",
+      ],
+      [
+        "Art. 165",
+        "Las cláusulas de confidencialidad deben precisar qué comprenden.",
+      ],
+      [
+        "Art. 402",
+        "Divulgar o usar un secreto sin permiso, para obtener un beneficio o causar un daño, puede ser delito.",
+      ],
     ],
   },
   {
     id: "auto",
     tipo: "Contrato",
     categorias: ["contratos"],
-    titulo: "Compraventa de auto",
+    titulo: "Compraventa de auto usado",
     precio: 99,
-    enPreparacion: true,
-    aplica: "Ciudad de México",
+    enlacePago: "https://payhip.com/b/HioA0", // venta real en Payhip
+    aplica: DOS_ENTIDADES,
     formato: "Word y PDF",
-    ley: "Código Civil de la CDMX",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "Contrato para cada entidad, carta responsiva, lista de documentos, recibos, ejemplo lleno y guía",
+    ley: "Código civil de cada entidad",
     descripcion:
-      "Entre particulares, con carta responsiva y la lista de documentos que se entregan.",
+      "Para vender o comprar un auto entre particulares. Deja claros el precio, los adeudos, los documentos y la hora exacta en que el auto cambia de manos.",
     muestra: [
       "TERCERA. Entrega.",
-      "El vendedor entrega el vehículo al comprador el día y la hora que aparecen en la carta responsiva. A partir de ese momento, el comprador responde por su uso.",
+      "El Vendedor entrega el vehículo al Comprador el día y la hora que aparecen en la carta responsiva. A partir de ese momento, el Comprador responde por su uso: multas, daños, adeudos y cualquier hecho en que intervenga el vehículo.",
     ],
     partes: [
       ["PRIMERA. Vehículo", "Marca, modelo, serie, motor y placas."],
@@ -323,6 +413,24 @@ const PRODUCTOS = [
         "SEXTA. Vicios ocultos",
         "Qué pasa si el auto tenía una falla que no se dijo.",
       ],
+      [
+        "Y cuatro cláusulas más",
+        "Reclamos de otras personas, incumplimiento, avisos y tribunales.",
+      ],
+    ],
+    articulos: [
+      [
+        "Arts. 2269, CDMX, y 7.552, Estado de México",
+        "Vender algo ajeno es nulo.",
+      ],
+      [
+        "Arts. 2142, CDMX, y 7.388, Estado de México",
+        "Si el auto tenía un defecto oculto grave, quien compró puede devolverlo o pedir una rebaja.",
+      ],
+      [
+        "Arts. 2312, CDMX, y 7.594, Estado de México",
+        "Quien vende puede conservar la propiedad hasta recibir todo el pago.",
+      ],
     ],
   },
   {
@@ -331,15 +439,30 @@ const PRODUCTOS = [
     categorias: ["contratos", "desarrollo"],
     titulo: "Aviso de privacidad",
     precio: 99,
-    enPreparacion: true,
+    enlacePago: "https://payhip.com/b/ST0ks", // venta real en Payhip
     aplica: "Todo México",
     formato: "Word y PDF",
-    ley: "Ley de datos personales de 2025",
+    edicion: "Diciembre de 2026",
+    contiene:
+      "Tres avisos, hoja de consentimiento, solicitud ARCO, ejemplos llenos y guía",
+    ley: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
     descripcion:
-      "Para tu página, tu tienda o tu consultorio, con los requisitos de la ley de 2025.",
+      "Tres avisos completos, para página web, tienda en línea y consultorio, cada uno con su versión corta para el formulario y para WhatsApp. Siguen la ley federal de datos personales, con su reforma de noviembre de 2025.",
     muestra: [
       "Para qué usamos tus datos.",
-      "Para entregarte tu compra, mandarte tu comprobante y responder tus dudas. Con tu permiso, también para avisarte de novedades.",
+      "Al comprar después de conocer este aviso, usamos tus datos para entregarte tu compra, mandarte tu comprobante y responder tus dudas. Solo si marcas la casilla, también los usamos para avisarte de novedades y promociones.",
+    ],
+    archivos: [
+      [
+        "Word.",
+        "Los tres avisos y la solicitud ARCO, con lo que tú llenas marcado en amarillo. Si no tienes Word, se llenan gratis en Word en línea.",
+      ],
+      [
+        "PDF para imprimir.",
+        "El aviso para consultorio, con la hoja que firma el paciente, y la solicitud ARCO.",
+      ],
+      ["Ejemplos llenos.", "Uno de cada documento, con datos inventados."],
+      ["Guía.", "Qué contestar antes de escribir, dónde va cada texto y la ley."],
     ],
     partes: [
       ["Quién eres", "Tu identidad y tu domicilio."],
@@ -350,6 +473,24 @@ const PRODUCTOS = [
         "Cómo piden acceso, rectificación, cancelación u oposición.",
       ],
       ["Cambios", "Cómo avisas si el texto cambia."],
+      [
+        "Textos cortos",
+        "Para el formulario, la casilla de permiso y el primer mensaje de WhatsApp.",
+      ],
+    ],
+    articulos: [
+      [
+        "Arts. 14 a 16",
+        "Ordenan el aviso, lo que debe decir y cuándo basta mostrar primero el corto.",
+      ],
+      [
+        "Art. 8",
+        "Los datos de salud piden consentimiento expreso, por escrito y con firma.",
+      ],
+      [
+        "Arts. 21 a 34",
+        "Regulan los derechos ARCO: requisitos, plazos y costos.",
+      ],
     ],
   },
   {
